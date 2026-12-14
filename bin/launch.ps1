@@ -8,7 +8,8 @@
 # each launch).
 # ETAPA 39 (2026-12-10): o nucleo agora e o VODKA (bin\vodka.exe, github.com/skuza-oss/vodka, GPL-3.0),
 # fork do larp. O larp 1.2.4 foi para antigos\larp-1.2.4. O VODKA nao tem MVFG e vai ate 4x.
-param([switch]$Intro, [switch]$SeriesS, [switch]$Mvfg, [switch]$Sm86, [switch]$NativeFg, [switch]$Larp)
+# VICY67: -PrepareOnly so prepara os shaders (o launcher mostra o progresso) e sai; -SkipPrepare abre o jogo sem preparar.
+param([switch]$Intro, [switch]$SeriesS, [switch]$Mvfg, [switch]$Sm86, [switch]$NativeFg, [switch]$Larp, [switch]$PrepareOnly, [switch]$SkipPrepare)
 $ErrorActionPreference = 'Stop'
 $bin = $PSScriptRoot
 $here = Split-Path -Parent $bin
@@ -37,7 +38,7 @@ if (-not (Test-Path $title)) { throw "no game at ${title}: run configure.cmd aga
 
 # options.ini: `key = value` lines, `;` starts a comment. A key left out keeps the value below.
 $ini = Join-Path $here 'options.ini'
-$opt = @{ frame_rate = '60'; stream_budget = 'default'; fsr_fg_version = 'default' }   # fsr_fg_version: so no nucleo do Larp
+$opt = @{ frame_rate = '60'; stream_budget = 'default'; fsr_fg_version = 'default'; prepare_shaders = 'on' }   # fsr_fg_version: so no nucleo do Larp
 if (Test-Path $ini) {
     foreach ($line in Get-Content $ini) {
         $t = ($line -replace '[;#].*$', '').Trim()
@@ -115,6 +116,31 @@ if ($Larp) {
 $logs = Join-Path $here 'logs'
 New-Item -ItemType Directory -Force $env:LARP_CACHE_DIR, $env:LARP_DATA_DIR, $logs | Out-Null
 $log = Join-Path $logs 'play.log'
+
+# VICY67: prepara os shaders antes de abrir o jogo, como o launcher do VODKA (prepare-shaders --pipelines).
+# Mesmas variaveis do jogo, entao vale o mesmo cache (cache\shaders). Na primeira vez demora; depois so confere o cache.
+# O progresso (linhas "PROGRESS n/total") vai para logs\shaders.log. Para desligar: prepare_shaders = off no options.ini.
+if ($opt['prepare_shaders'] -notin 'on', 'off') { throw "${ini}: prepare_shaders is on or off, not $($opt['prepare_shaders'])" }
+if ($PrepareOnly -or (-not $SkipPrepare -and $opt['prepare_shaders'] -eq 'on')) {
+    $shLog = Join-Path $logs 'shaders.log'
+    $prepArgs = @('prepare-shaders', "`"$gameDir`"", '--pipelines')
+    if ($Larp) { $prepArgs += @('--lang', 'pt-BR') }
+    Write-Host "shaders: preparando (o progresso fica em $shLog)"
+    $pp = Start-Process -FilePath (Join-Path $bin $core) -ArgumentList $prepArgs -NoNewWindow -PassThru `
+        -RedirectStandardOutput $shLog -RedirectStandardError "$shLog.err"
+    $null = $pp.Handle
+    while (-not $pp.WaitForExit(1000)) {
+        $last = Get-Content $shLog -Tail 3 -ErrorAction SilentlyContinue | Where-Object { $_ -match '^PROGRESS (\d+)/(\d+)' } | Select-Object -Last 1
+        if ($last -and $last -match '^PROGRESS (\d+)/(\d+)' -and $Matches[2] -ne '0') {
+            $n = [int]$Matches[1]; $t = [int]$Matches[2]
+            Write-Progress -Activity 'VICY67: preparando os shaders' -Status "$n de $t" -PercentComplete ([math]::Min(100, [int](100 * $n / $t)))
+        }
+    }
+    Write-Progress -Activity 'VICY67: preparando os shaders' -Completed
+    Get-Content $shLog -ErrorAction SilentlyContinue | Where-Object { $_ -match '^prepared' } | ForEach-Object { Write-Host "shaders: $_" }
+    if ($pp.ExitCode -ne 0) { Write-Host "shaders: o preparo saiu com $($pp.ExitCode); o jogo compila o que faltar ao abrir (veja $shLog.err)" -ForegroundColor Yellow }
+    if ($PrepareOnly) { exit $pp.ExitCode }
+}
 Set-Location $here
 $args_ = @('run', "`"$title`"", '--execute')
 if ($SeriesS) { $args_ += @('--console', 'series-s') }

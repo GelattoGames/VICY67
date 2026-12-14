@@ -779,6 +779,25 @@ if (Test-Path $stateFile) {
         </StackPanel>
       </Border>
     </Border>
+    <!-- VICY67: preparo dos shaders antes de abrir o jogo, como o launcher do VODKA -->
+    <Border x:Name="Prep" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
+      <Border Background="#15151C" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="14" Width="580" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+          <TextBlock FontSize="28" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Preparando os " Foreground="#F2F2F5"/><Run Text="shaders" Foreground="#00C8FF"/></TextBlock>
+          <TextBlock Style="{StaticResource Hint}" FontSize="13.5" TextAlignment="Center" Margin="0,12,0,18" TextWrapping="Wrap"
+                     Text="Compilando os shaders antes de abrir o jogo, para não engasgar enquanto você joga. Na primeira vez pode levar bastante tempo; depois só confere o cache e abre rápido."/>
+          <ProgressBar x:Name="PrepBar" Height="12" Minimum="0" Maximum="100" Value="0" IsIndeterminate="True" Foreground="#00C8FF" Background="#0D1114" BorderBrush="#152A35"/>
+          <Grid Margin="0,10,0,0">
+            <TextBlock x:Name="PrepText" Style="{StaticResource Hint}" FontSize="13" Margin="0" Text="Iniciando..."/>
+            <TextBlock x:Name="PrepTime" Style="{StaticResource Hint}" FontSize="13" Margin="0" HorizontalAlignment="Right" Text=""/>
+          </Grid>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
+            <Button x:Name="BtnPrepSkip" Style="{StaticResource Btn}" Content="Pular e jogar agora" Margin="0,0,10,0"/>
+            <Button x:Name="BtnPrepCancel" Style="{StaticResource Btn}" Content="Cancelar"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
     <!-- primeira vez: orientacao do arquivo de paginacao (ETAPA 66) -->
     <Border x:Name="Guide" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
       <Border Background="#15151C" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="14" Width="640" Padding="32,26" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -814,7 +833,7 @@ if (Test-Path $stateFile) {
 $win = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
 $ui = @{}
 'ModeDlss','ModeNative','NativeHint','ModeMvfg','ModeXess','ModeFsr','PresetBox','PresetC','PresetA','MultPanel','MultHint','ConS','ConX','FgOn','FgOff','GenBox',
-'BtnRestore','BtnFolder','BtnPlay','Status','UpdateBox','GameDirText','BtnGameDir','Welcome','BtnWelcome','WelcomeStatus' |
+'Prep','PrepBar','PrepText','PrepTime','BtnPrepSkip','BtnPrepCancel','BtnRestore','BtnFolder','BtnPlay','Status','UpdateBox','GameDirText','BtnGameDir','Welcome','BtnWelcome','WelcomeStatus' |
     ForEach-Object { $ui[$_] = $win.FindName($_) }
 # ETAPA 40: janela sem a moldura do Windows (como o launcher do VODKA): arrastar, minimizar, fechar e as paginas.
 $win.FindName('TitleBar').Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
@@ -1317,6 +1336,78 @@ public static class Vicy67Hags {
     return 'unknown'
 }
 
+# --- VICY67: prepara os shaders antes de abrir o jogo, como o launcher do VODKA ---
+# Roda o launch.ps1 -PrepareOnly escondido (mesmas variaveis do jogo, mesmo cache) e le o progresso de logs\shaders.log.
+# Terminou: abre o jogo com -SkipPrepare. prepare_shaders = off no options.ini abre direto.
+$prepLog = Join-Path $here 'logs\shaders.log'
+$script:prep = $null; $script:gameArgs = $null; $script:launching = $false; $script:prepClock = $null
+$prepTimer = New-Object Windows.Threading.DispatcherTimer
+$prepTimer.Interval = [TimeSpan]::FromMilliseconds(500)
+
+function Test-PrepareOn {
+    $f = Join-Path $here 'options.ini'
+    if (-not (Test-Path $f)) { return $true }
+    $l = Get-Content $f | Where-Object { $_ -match '^\s*prepare_shaders\s*=\s*(\w+)' } | Select-Object -Last 1
+    -not ($l -and $l -match '=\s*off\b')
+}
+function Stop-PrepProcess {
+    $prepTimer.Stop()
+    if ($script:prep -and -not $script:prep.HasExited) {
+        # o launch.ps1 abriu o vodka.exe/larp.exe: fecha a arvore inteira
+        & taskkill.exe /PID $script:prep.Id /T /F 2>$null | Out-Null
+    }
+    $script:prep = $null
+}
+function Start-GameNow {
+    Stop-PrepProcess
+    $script:launching = $true
+    Start-Process powershell -ArgumentList ($script:gameArgs + '-SkipPrepare') -WorkingDirectory $here -WindowStyle Minimized
+    $win.Close()
+}
+function Read-PrepProgress {
+    try {
+        $fs = [IO.File]::Open($prepLog, 'Open', 'Read', 'ReadWrite')
+        try { $text = (New-Object IO.StreamReader($fs)).ReadToEnd() } finally { $fs.Close() }
+    } catch { return $null }
+    $m = [regex]::Matches($text, 'PROGRESS (\d+)/(\d+)')
+    if ($m.Count) { $g = $m[$m.Count - 1].Groups; return @([int]$g[1].Value, [int]$g[2].Value) }
+    if ($text -match 'scanning for shaders') { return @(0, 0) }
+    $null
+}
+function Start-Prep($argList) {
+    $script:gameArgs = $argList
+    if (-not (Test-PrepareOn)) { Start-GameNow; return }
+    New-Item -ItemType Directory -Force (Split-Path $prepLog) | Out-Null
+    Remove-Item -LiteralPath $prepLog -ErrorAction SilentlyContinue
+    $ui.PrepBar.IsIndeterminate = $true; $ui.PrepText.Text = 'Iniciando...'; $ui.PrepTime.Text = ''
+    $ui.Prep.Visibility = 'Visible'; $ui.BtnPlay.IsEnabled = $false
+    $script:prepClock = [Diagnostics.Stopwatch]::StartNew()
+    $script:prep = Start-Process powershell -ArgumentList ($argList + '-PrepareOnly') -WorkingDirectory $here -WindowStyle Hidden -PassThru
+    $prepTimer.Start()
+}
+$prepTimer.Add_Tick({
+    $e = $script:prepClock.Elapsed
+    $ui.PrepTime.Text = '{0:00}:{1:00}' -f [int][math]::Floor($e.TotalMinutes), $e.Seconds
+    $pr = Read-PrepProgress
+    if ($pr -and $pr[1] -gt 0) {
+        $ui.PrepBar.IsIndeterminate = $false
+        $pct = [math]::Min(100, 100.0 * $pr[0] / $pr[1])
+        $ui.PrepBar.Value = $pct
+        $ui.PrepText.Text = ('{0:N0} de {1:N0} shaders ({2:N0}%)' -f $pr[0], $pr[1], [math]::Floor($pct))
+    } elseif ($pr) { $ui.PrepText.Text = 'Procurando os shaders do jogo...' }
+    if ($script:prep -and $script:prep.HasExited) {
+        $ui.PrepBar.IsIndeterminate = $false; $ui.PrepBar.Value = 100; $ui.PrepText.Text = 'Pronto. Abrindo o jogo...'
+        Start-GameNow
+    }
+})
+$ui.BtnPrepSkip.Add_Click({ Start-GameNow })
+$ui.BtnPrepCancel.Add_Click({
+    Stop-PrepProcess
+    $ui.Prep.Visibility = 'Collapsed'; $ui.BtnPlay.IsEnabled = $true
+    $ui.Status.Text = 'Preparo dos shaders cancelado. O que já foi feito fica no cache.'
+})
+$win.Add_Closing({ if (-not $script:launching) { Stop-PrepProcess } })
+
 $ui.BtnPlay.Add_Click({
     try {
         if (Test-GameOpen) { $ui.Status.Text = 'O jogo já está aberto.'; return }
@@ -1363,8 +1454,7 @@ $ui.BtnPlay.Add_Click({
         if ($console -eq 'S') { $args_ += '-SeriesS' }
         $args_ += switch ($mode) { 'dlss' { '-Sm86' } 'native' { '-NativeFg' } default { '-Mvfg' } }
         if ($gpu.Amd) { $args_ += '-Larp' }
-        Start-Process powershell -ArgumentList $args_ -WorkingDirectory $here -WindowStyle Minimized
-        $win.Close()
+        Start-Prep $args_
     } catch { $ui.Status.Text = "Erro: $($_.Exception.Message)" }
 })
 
@@ -1517,6 +1607,7 @@ if ($env:VICY67_LAUNCHER_FAKE_LATEST) {
 
 
 if ($env:VICY67_LAUNCHER_PAGE -eq 'graphics') { $win.FindName('NavGraphics').IsChecked = $true }   # so para conferir o visual
+if ($env:VICY67_LAUNCHER_PAGE -eq 'prep') { $ui.Prep.Visibility = 'Visible'; $ui.PrepBar.IsIndeterminate = $false; $ui.PrepBar.Value = 38; $ui.PrepText.Text = '9.920 de 25.985 shaders (38%)'; $ui.PrepTime.Text = '13:30' }   # so para conferir o visual
 if ($env:VICY67_LAUNCHER_SNAPSHOT) {
     # so para conferir o visual: desenha a janela num PNG e sai, sem abrir nada
     $win.Show(); $win.UpdateLayout()
