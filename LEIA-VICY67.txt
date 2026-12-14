@@ -1,0 +1,66 @@
+VICY67 - LEIA-ME
+================
+
+VICY67 e o launcher da GelattoGames (Silveira Software) para jogar com as melhores features do Larp
+e do VODKA, unidas e otimizadas. Tudo em portugues, com a geracao de quadros (MFG Super Motion)
+liberada em ate 6x para as placas de video RTX das series 2000 e 3000.
+
+E um fork do StivenLVDK v3.8 (Stiven Melo, GPL-3.0), com o visual, o nome e a distribuicao da
+GelattoGames. Os nucleos (VODKA e larp-amd recompilados) sao os mesmos do StivenLVDK v3.8.
+
+COMO JOGAR
+  Abra "VICY67 Launcher.exe", escolha as opcoes e clique em JOGAR. Na primeira vez o launcher pede
+  a pasta do jogo (a que tem game_scarlett_master.exe); da para trocar depois em "Trocar pasta".
+  Dentro do jogo: F10 abre o menu de configuracoes (em portugues), F9 mostra o FPS
+  (segundo toque: painel completo com a memoria; terceiro toque: desliga).
+  Menu F10: Q/E trocam de aba, Enter escolhe, Espaco volta a opcao ao padrao,
+  F volta a aba inteira ao padrao, Esc volta. M troca para o menu classico (que tem a pagina Controles).
+
+GERADORES DE QUADROS (no launcher)
+  MFG Super Motion (RECOMENDADO) - DLSS Frame Generation liberado nas RTX 20/30 (dlssg_sm86), de 2x a 6x.
+      Estilo "Fluidez alta, imagem mais limpa" = Preset A (modelo completo) - RECOMENDADO
+      Estilo "Fluidez Maxima"                  = Preset C (FG Lite, mais leve; bom para placas de 8 GB)
+      Multiplicador recomendado: 4x. Quanto menos, mais limpa a imagem gerada e menor a latencia.
+      PRECISA do "Agendamento de GPU acelerado por hardware" ligado no Windows
+      (Configuracoes > Sistema > Video > Graficos) e reiniciar o PC. O launcher avisa se estiver desligado.
+  DLSS FG nativo - so RTX 40/50, sem mod (Streamline da NVIDIA). RTX 50 ate 6x, RTX 40 2x.
+  FSR 3 FG       - o gerador da AMD (FSR), 2x. Funciona em NVIDIA e AMD.
+  MVFG           - so aparece em placas AMD: o gerador do Larp, de 2x a 6x.
+  XeSS FG        - so aparece em placas AMD: o gerador da Intel, 2x. RECOMENDADO nas placas AMD.
+  Ligada / Desligada: desliga qualquer gerador sem entrar no jogo.
+  Console: Series S (mais leve, recomendado) ou Series X.
+
+PLACAS AMD (EXPERIMENTAL)
+  O launcher detecta a placa sozinho: NVIDIA abre o VODKA (bin\vodka.exe), AMD abre o Larp (bin\larp-amd\larp.exe).
+  Deu problema? Mande a pasta logs\ para quem for te ajudar.
+
+GRAFICOS AVANCADOS (no launcher)
+  As mesmas opcoes graficas do F10, para ajustar fora do jogo. Cada mudanca e salva na hora no
+  data\7952987A\settings.ini. Feche o jogo antes de mexer.
+
+OUTROS ARQUIVOS
+  restaurar-padrao-vicy67.cmd  volta as configuracoes salvas em padrao-vicy67\ (feche o jogo antes).
+  series-s.cmd / series-x.cmd  abrem direto, sem o launcher.
+  configure.cmd                escolhe a pasta do jogo pelo modo antigo (o launcher ja faz isso).
+  options.ini                  limite de FPS e orcamento de streaming.
+
+ATUALIZAR
+  O launcher confere no GitHub, ao abrir, se saiu versao nova, e mostra um aviso no canto esquerdo.
+  https://github.com/GelattoGames/VICY67/releases/latest
+  Feche o jogo e o launcher e copie o conteudo do zip por cima da sua pasta. Saves, cache e a pasta do jogo continuam.
+
+PROBLEMAS E AJUDA
+  O jogo grava logs\play.log a cada abertura: mande esse arquivo junto.
+  https://github.com/GelattoGames/VICY67/issues
+
+CREDITOS
+  StivenLVDK, por Stiven Melo - a base deste launcher e dos nucleos recompilados, GPL-3.0:
+                     https://github.com/Stiven0101/StivenLVDK
+  Larp (LarpCity) - o projeto original, GPL-3.0-or-later: https://github.com/larpcity/larp
+  larp-amd, por iceboerg00 - base do nucleo AMD, GPL-3.0-or-later: https://github.com/iceboerg00/larp-amd
+  VODKA, por skuza - o nucleo NVIDIA, GPL-3.0-or-later: https://github.com/skuza-oss/vodka
+  MFG Super Motion (dlssg_sm86) - sdli1995, licenca MIT (bin\sm86\licencas\).
+  Intel XeSS Frame Generation - Intel Corporation (licenca em bin\larp-amd\xess\).
+  NVIDIA Streamline e DLSS - NVIDIA.
+
+  VICY67 nao e afiliado a Rockstar Games nem a Take-Two. Use com uma copia legal do jogo.

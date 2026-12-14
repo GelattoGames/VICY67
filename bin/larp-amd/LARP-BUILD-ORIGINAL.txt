@@ -1,0 +1,8 @@
+StivenLVDK - nucleo AMD, compilado pelo StivenLVDK (nao e uma build oficial do larp-amd nem do LarpCity).
+Base: larp-amd 4.7.3, por iceboerg00 (fork do Larp) - https://github.com/iceboerg00/larp-amd
+Tag: amd-4.7.3
+Commit: 3b762b7
+Projeto original: Larp (LarpCity) - https://github.com/larpcity/larp
+Mudancas do StivenLVDK: stivenlvdk-larp.patch
+Cache: todos os shaders sao compilados de novo uma vez, na primeira abertura depois de atualizar.
+larp.exe SHA-256: 8C65F03539D20CC61E9789053F092B716278253E9D4DF94CA446DF9AD3CD6180

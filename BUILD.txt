@@ -1,0 +1,39 @@
+VICY67 v1.0 - Windows (NVIDIA RTX 20/30/40/50; AMD experimental)
+GelattoGames / Silveira Software. Fork do StivenLVDK v3.8 (Stiven Melo, GPL-3.0):
+  https://github.com/Stiven0101/StivenLVDK  (tag v3.8)
+Mudancas do VICY67 sobre o StivenLVDK v3.8:
+  - nome, logo, icone e cores (ciano no lugar do rosa) do launcher e do tema dos menus F9/F10;
+  - aviso de versao nova e links apontando para github.com/GelattoGames/VICY67;
+  - ajuda pelas Issues do GitHub; sem a pagina de Pix do autor original;
+  - pastas renomeadas: padrao-vicy67, restaurar-padrao-vicy67.cmd, "VICY67 Launcher.exe".
+  Os nucleos (bin\vodka.exe e bin\larp-amd\larp.exe) sao os mesmos binarios do StivenLVDK v3.8,
+  com o titulo de janela "StivenLVDK" compilado dentro.
+
+=== Notas de compilacao do StivenLVDK v3.8 (originais) ===
+StivenLVDK v3.8 - Windows (NVIDIA RTX 20/30/40/50; AMD experimental)
+
+Nucleo NVIDIA: bin\vodka.exe = VODKA v0.6.3 (skuza, GPL-3.0) compilado pelo StivenLVDK.
+  Fonte original: https://github.com/skuza-oss/vodka  (commit b41937665944205050d39aca516887a53b2796c9)
+  Mudancas do StivenLVDK: bin\licencas-vodka\fonte-stivenlarp\ (stivenlarp-6x-ptbr.patch + pt.rs + look.rs)
+    - geracao de quadros liberada ate 6x (o VODKA oficial vai ate 4x);
+    - menu F10, painel F9 e aviso de compilacao em portugues;
+    - titulo da janela "StivenLVDK"; painel F9 com o FPS da geracao de quadros em destaque;
+    - controle: teclas virtuais do controle ignoradas no teclado, controle ligado com prioridade nos botoes e cursor escondido;
+    - menu F10 com o visual novo do Larp v1.2.4 (look.rs + passe de mistura do overlay, GPL; github.com/larpcity/larp);
+    - resolucao no menu F10 e no settings.ini, de 1280x720 a 3840x2400 (o VODKA oficial so aceita LARP_RESOLUTION).
+  Nada de qualidade de imagem foi alterado. Os shaders de bin\shader-replace sao os oficiais do VODKA v0.5.5. O 6697dff15287e544 (luz volumetrica) saiu: o VODKA o retirou na v0.6.1 (blocos brancos e rosa nas boates).
+  Compilado com Rust 1.98.1, RUSTFLAGS=-C target-cpu=x86-64-v3 (CPU com AVX2), LTO fat, 1 codegen unit.
+
+Nucleo AMD (experimental): bin\larp-amd\larp.exe = larp-amd 4.7.3, por iceboerg00 (fork do Larp, GPL-3.0-or-later), compilado pelo StivenLVDK.
+  Fonte original: https://github.com/iceboerg00/larp-amd  (tag amd-4.7.3, commit 3b762b7), que vem de https://github.com/larpcity/larp
+  Mudancas do StivenLVDK (bin\larp-amd\stivenlvdk-larp.patch):
+    - MVFG do Larp 1.3.1 trazido para esta base, de 2x a 6x;
+    - titulo da janela "StivenLVDK"; painel F9 e aviso de compilacao em preto e rosa, em portugues; F9 com o FPS da geracao em destaque;
+    - menu F10 com o nome StivenLVDK e os mesmos nomes de opcoes; efeitos de tela, campo de visao e correcao do clima trazidos do nucleo anterior;
+    - controle: teclas virtuais do controle ignoradas no teclado, controle ligado com prioridade nos botoes e cursor escondido.
+  XeSS Frame Generation: bin\larp-amd\xess, bibliotecas da Intel sem nenhuma alteracao (XeSS SDK 3.0.2; licenca em bin\larp-amd\xess\LICENSE.txt). Nas placas AMD vai ate 2x.
+  Nao e uma build oficial do larp-amd nem do LarpCity.
+  Os shaders de bin\larp-amd\shader-replace sao os da mesma fonte. Compilado com cargo build --release --locked -p larp.
+
+Gerador MFG Super Motion: bin\sm86 (dlssg_sm86, MIT, github.com/sdli1995/dlssg_for_sm86).
+Licencas: LICENSE.txt (GPL-3.0), bin\licencas-vodka\, bin\larp-amd\, bin\sm86\licencas\.
