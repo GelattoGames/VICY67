@@ -8,7 +8,7 @@ $here = Split-Path -Parent $bin
 $settingsIni = Join-Path $here 'data\7952987A\settings.ini'
 $sm86Ini     = Join-Path $bin 'sm86\dlssg_sm86.ini'
 $stateFile   = Join-Path $bin 'launcher.json'
-$appVersion  = '1.0'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
+$appVersion  = '1.1'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
 $releasesUrl = 'https://github.com/GelattoGames/VICY67/releases/latest'
 $discordUrl = 'https://github.com/GelattoGames/VICY67/issues'   # VICY67: ajuda pelas Issues do GitHub (troque pelo convite do Discord da GelattoGames)
 

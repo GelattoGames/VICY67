@@ -1,4 +1,4 @@
-VICY67 v1.0 - Windows (NVIDIA RTX 20/30/40/50; AMD experimental)
+VICY67 v1.1 - Windows (NVIDIA RTX 20/30/40/50; AMD experimental)
 GelattoGames / Silveira Software. Fork do StivenLVDK v3.8 (Stiven Melo, GPL-3.0):
   https://github.com/Stiven0101/StivenLVDK  (tag v3.8)
 Mudancas do VICY67 sobre o StivenLVDK v3.8:
@@ -6,6 +6,7 @@ Mudancas do VICY67 sobre o StivenLVDK v3.8:
   - aviso de versao nova e links apontando para github.com/GelattoGames/VICY67;
   - ajuda pelas Issues do GitHub; sem a pagina de Pix do autor original;
   - pastas renomeadas: padrao-vicy67, restaurar-padrao-vicy67.cmd, "VICY67 Launcher.exe".
+  - v1.1: prepara os shaders antes de abrir o jogo (prepare-shaders --pipelines), como o launcher do VODKA.
   Os nucleos (bin\vodka.exe e bin\larp-amd\larp.exe) sao os mesmos binarios do StivenLVDK v3.8,
   com o titulo de janela "StivenLVDK" compilado dentro.
 

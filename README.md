@@ -36,7 +36,7 @@ O launcher detecta a placa: NVIDIA abre o VODKA (`bin\vodka.exe`), AMD abre o la
 ## Montar uma Release
 
 ```powershell
-Compress-Archive -Path * -DestinationPath ..\VICY67-v1.0.zip
+Compress-Archive -Path * -DestinationPath ..\VICY67-v1.1.zip
 ```
 
 Rode numa cópia limpa do pacote, sem `cache\`, `logs\`, `game-dir.txt` e `bin\launcher.json`.
