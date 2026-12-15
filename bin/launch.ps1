@@ -73,9 +73,9 @@ $env:LARP_PRELOAD_THREADS = '4'      # ETAPA 30/31: 4 threads compilando shaders
 # $env:LARP_UPSCALER_SCALE = '0.5'
 $env:LARP_DS_TRIGGERS = '1'
 $env:LARP_PROMPTS = 'auto'
-# ETAPA 40: cores do VICY67 (preto e rosa) no F9 (HUD), no F10 (menu) e no aviso "Compiling pipelines".
+# ETAPA 40: cores do VICY67 (as do logo: preto arroxeado e magenta) no F9 (HUD), no F10 (menu) e no aviso "Compiling pipelines".
 # Formato do VODKA: preset base + cores trocadas, separados por ';'. Para voltar ao laranja do VODKA, apague a linha.
-$env:LARP_OVERLAY_THEME = 'obsidian;bg=#0B0B0F;bg-elevated=#121218;surface=#12171C;surface-hover=#15212A;border=#2A2A36;border-strong=#1D5266;fg=#F2F2F5;fg-muted=#A3A3B5;fg-subtle=#7C7C8E;accent=#00C8FF'
+$env:LARP_OVERLAY_THEME = 'obsidian;bg=#0A0710;bg-elevated=#120C19;surface=#1A1222;surface-hover=#2A1530;border=#2C1E3A;border-strong=#6E2266;fg=#F7F2FA;fg-muted=#B3A6C2;fg-subtle=#85779A;accent=#FF2BA8'
 # $env:LARP_TRAINER = '1'          # ETAPA 39: o VODKA nao tem esta chave
 # ETAPA 100: o nosso vodka.exe le a "resolution" do settings.ini, e ela tambem muda no F10. LARP_RESOLUTION nao e mais usada
 # (ela travava a linha no F10); STIVENLVDK_RESOLUTION so avisa o tamanho cedo, para as resolucoes 16:10.

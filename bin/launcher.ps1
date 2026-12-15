@@ -8,7 +8,7 @@ $here = Split-Path -Parent $bin
 $settingsIni = Join-Path $here 'data\7952987A\settings.ini'
 $sm86Ini     = Join-Path $bin 'sm86\dlssg_sm86.ini'
 $stateFile   = Join-Path $bin 'launcher.json'
-$appVersion  = '1.2'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
+$appVersion  = '1.3'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
 $releasesUrl = 'https://github.com/GelattoGames/VICY67/releases/latest'
 $discordUrl = 'https://github.com/GelattoGames/VICY67/issues'   # VICY67: ajuda pelas Issues do GitHub (troque pelo convite do Discord da GelattoGames)
 
@@ -21,35 +21,41 @@ if (Test-Path $stateFile) {
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="VICY67" Width="1120" Height="860" WindowStartupLocation="CenterScreen"
-        WindowStyle="None" ResizeMode="CanMinimize" Background="#0B0B0F" BorderBrush="#2A2A36" BorderThickness="1"
-        FontFamily="Segoe UI" Foreground="#F2F2F5">
+        WindowStyle="None" ResizeMode="CanMinimize" Background="#0A0710" BorderBrush="#2C1E3A" BorderThickness="1"
+        FontFamily="Segoe UI" Foreground="#F7F2FA">
   <!-- ETAPA 40: visual no estilo do launcher do VODKA (trilho lateral, cabecalho de pagina, cartoes planos,
        barra de acao embaixo), nas cores do VICY67. As opcoes e as recomendacoes sao as mesmas de antes. -->
   <Window.Resources>
-    <SolidColorBrush x:Key="Pink" Color="#00C8FF"/>
-    <SolidColorBrush x:Key="PinkSoft" Color="#7FE3FF"/>
-    <SolidColorBrush x:Key="Bg" Color="#0B0B0F"/>
-    <SolidColorBrush x:Key="Elev" Color="#121218"/>
-    <SolidColorBrush x:Key="Card" Color="#15151C"/>
-    <SolidColorBrush x:Key="Line" Color="#2A2A36"/>
-    <SolidColorBrush x:Key="Muted" Color="#A3A3B5"/>
-    <SolidColorBrush x:Key="Subtle" Color="#7C7C8E"/>
+    <SolidColorBrush x:Key="Pink" Color="#FF2BA8"/>
+    <SolidColorBrush x:Key="PinkSoft" Color="#FF8FD6"/>
+    <SolidColorBrush x:Key="Bg" Color="#0A0710"/>
+    <SolidColorBrush x:Key="Elev" Color="#120C19"/>
+    <SolidColorBrush x:Key="Card" Color="#17101F"/>
+    <SolidColorBrush x:Key="Line" Color="#2C1E3A"/>
+    <SolidColorBrush x:Key="Muted" Color="#B3A6C2"/>
+    <SolidColorBrush x:Key="Subtle" Color="#85779A"/>
+    <!-- VICY67: cores do logo (magenta e por do sol) -->
+    <LinearGradientBrush x:Key="Sunset" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FF2BA8" Offset="0"/><GradientStop Color="#FF7A2F" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="SunsetHot" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FF4FBA" Offset="0"/><GradientStop Color="#FF9A4A" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="SunsetV" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FF2BA8" Offset="0"/><GradientStop Color="#FF7A2F" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Chrome" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FFFFFF" Offset="0"/><GradientStop Color="#F2E6F5" Offset="0.45"/><GradientStop Color="#FF8FD6" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="SelBg" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#2E0F2C" Offset="0"/><GradientStop Color="#24101C" Offset="1"/></LinearGradientBrush>
 
     <Style x:Key="CardOption" TargetType="RadioButton">
-      <Setter Property="Foreground" Value="#F2F2F5"/>
+      <Setter Property="Foreground" Value="#F7F2FA"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Margin" Value="0,0,10,10"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="b" Background="#12171C" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="14,11">
+            <Border x:Name="b" Background="#1A1222" BorderBrush="{StaticResource Line}" BorderThickness="1.5" CornerRadius="10" Padding="14,11">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#1D5266"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#6E2266"/></Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="b" Property="BorderBrush" Value="#00C8FF"/>
-                <Setter TargetName="b" Property="Background" Value="#0E1F27"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Sunset}"/>
+                <Setter TargetName="b" Property="Background" Value="{StaticResource SelBg}"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.35"/></Trigger>
             </ControlTemplate.Triggers>
@@ -66,7 +72,7 @@ if (Test-Path $stateFile) {
 
     <!-- ETAPA 104: chave Ligada / Desligada da geracao de quadros -->
     <Style x:Key="Switch" TargetType="RadioButton">
-      <Setter Property="Foreground" Value="#A3A3B5"/>
+      <Setter Property="Foreground" Value="#B3A6C2"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
         <Setter.Value>
@@ -75,10 +81,10 @@ if (Test-Path $stateFile) {
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#F2F2F5"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#F7F2FA"/></Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="b" Property="Background" Value="#00C8FF"/>
-                <Setter Property="Foreground" Value="#0B0B0F"/>
+                <Setter TargetName="b" Property="Background" Value="{StaticResource Sunset}"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -89,7 +95,7 @@ if (Test-Path $stateFile) {
     <!-- item do trilho lateral -->
     <Style x:Key="Nav" TargetType="RadioButton">
       <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Foreground" Value="#A3A3B5"/>
+      <Setter Property="Foreground" Value="#B3A6C2"/>
       <Setter Property="Margin" Value="0,0,0,4"/>
       <Setter Property="Template">
         <Setter.Value>
@@ -98,14 +104,16 @@ if (Test-Path $stateFile) {
               <Border x:Name="b" Background="Transparent" CornerRadius="6" Padding="14,9">
                 <ContentPresenter/>
               </Border>
-              <Border x:Name="bar" Width="3" HorizontalAlignment="Left" Margin="0,8" CornerRadius="2" Background="#00C8FF" Visibility="Hidden"/>
+              <Border x:Name="bar" Width="3" HorizontalAlignment="Left" Margin="0,7" CornerRadius="2" Background="{StaticResource SunsetV}" Visibility="Hidden"/>
             </Grid>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#12171C"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1A1222"/></Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="b" Property="Background" Value="#111C22"/>
+                <Setter TargetName="b" Property="Background">
+                  <Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#50FF2BA8" Offset="0"/><GradientStop Color="#00FF2BA8" Offset="1"/></LinearGradientBrush></Setter.Value>
+                </Setter>
                 <Setter TargetName="bar" Property="Visibility" Value="Visible"/>
-                <Setter Property="Foreground" Value="#F2F2F5"/>
+                <Setter Property="Foreground" Value="#F7F2FA"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -130,15 +138,15 @@ if (Test-Path $stateFile) {
       <Setter Property="Margin" Value="0,3,0,0"/>
     </Style>
     <Style x:Key="Panel" TargetType="Border">
-      <Setter Property="Background" Value="{StaticResource Elev}"/>
+      <Setter Property="Background" Value="#E0120C19"/>
       <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
       <Setter Property="BorderThickness" Value="1"/>
-      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="CornerRadius" Value="12"/>
       <Setter Property="Padding" Value="18,16,8,8"/>
       <Setter Property="Margin" Value="0,0,0,14"/>
     </Style>
     <Style x:Key="Badge" TargetType="Border">
-      <Setter Property="Background" Value="#00C8FF"/>
+      <Setter Property="Background" Value="{StaticResource Sunset}"/>
       <Setter Property="CornerRadius" Value="5"/>
       <Setter Property="Padding" Value="6,1"/>
       <Setter Property="VerticalAlignment" Value="Center"/>
@@ -153,16 +161,16 @@ if (Test-Path $stateFile) {
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ScrollBar">
-            <Border Background="#2200C8FF" CornerRadius="3">
+            <Border Background="#33FF2BA8" CornerRadius="3">
               <Track x:Name="PART_Track" IsDirectionReversed="True">
                 <Track.Thumb>
                   <Thumb>
                     <Thumb.Template>
                       <ControlTemplate TargetType="Thumb">
-                        <Border x:Name="T" Background="#00C8FF" CornerRadius="3" MinHeight="40"/>
+                        <Border x:Name="T" Background="#FF2BA8" CornerRadius="3" MinHeight="40"/>
                         <ControlTemplate.Triggers>
-                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Background" Value="#7FE3FF"/></Trigger>
-                          <Trigger Property="IsDragging" Value="True"><Setter TargetName="T" Property="Background" Value="#7FE3FF"/></Trigger>
+                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Background" Value="#FF8FD6"/></Trigger>
+                          <Trigger Property="IsDragging" Value="True"><Setter TargetName="T" Property="Background" Value="#FF8FD6"/></Trigger>
                         </ControlTemplate.Triggers>
                       </ControlTemplate>
                     </Thumb.Template>
@@ -176,16 +184,16 @@ if (Test-Path $stateFile) {
     </Style>
     <Style x:Key="Btn" TargetType="Button">
       <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Foreground" Value="#F2F2F5"/>
+      <Setter Property="Foreground" Value="#F7F2FA"/>
       <Setter Property="FontSize" Value="13"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="b" Background="#12171C" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="14,9">
+            <Border x:Name="b" Background="#1A1222" BorderBrush="{StaticResource Line}" BorderThickness="1.5" CornerRadius="10" Padding="14,9">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#00C8FF"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Sunset}"/><Setter TargetName="b" Property="Background" Value="#22142A"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -193,7 +201,7 @@ if (Test-Path $stateFile) {
     </Style>
     <Style x:Key="WinBtn" TargetType="Button">
       <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Foreground" Value="#A3A3B5"/>
+      <Setter Property="Foreground" Value="#B3A6C2"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
@@ -201,7 +209,7 @@ if (Test-Path $stateFile) {
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#15212A"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2A1530"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -219,33 +227,53 @@ if (Test-Path $stateFile) {
       <ColumnDefinition Width="*"/>
     </Grid.ColumnDefinitions>
 
+    <!-- VICY67: brilho de por do sol no fundo, como no logo -->
+    <Border Grid.Column="1" Grid.RowSpan="2" IsHitTestVisible="False">
+      <Border.Background>
+        <RadialGradientBrush Center="0.92,0.02" GradientOrigin="0.92,0.02" RadiusX="0.75" RadiusY="0.6">
+          <GradientStop Color="#55FF2BA8" Offset="0"/><GradientStop Color="#22FF7A2F" Offset="0.4"/><GradientStop Color="#00FF2BA8" Offset="1"/>
+        </RadialGradientBrush>
+      </Border.Background>
+    </Border>
+    <Border Grid.Column="1" Grid.RowSpan="2" IsHitTestVisible="False">
+      <Border.Background>
+        <RadialGradientBrush Center="0.05,1" GradientOrigin="0.05,1" RadiusX="0.6" RadiusY="0.45">
+          <GradientStop Color="#337A1FA2" Offset="0"/><GradientStop Color="#007A1FA2" Offset="1"/>
+        </RadialGradientBrush>
+      </Border.Background>
+    </Border>
+
     <!-- trilho lateral -->
-    <Border x:Name="Rail" Grid.Row="0" Grid.Column="0" Background="{StaticResource Elev}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+    <Border x:Name="Rail" Grid.Row="0" Grid.Column="0" BorderThickness="0,0,1,0">
+      <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#1E0B24" Offset="0"/><GradientStop Color="#120A18" Offset="0.45"/><GradientStop Color="#0C0812" Offset="1"/></LinearGradientBrush></Border.Background>
+      <Border.BorderBrush><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#99FF2BA8" Offset="0"/><GradientStop Color="#33FF7A2F" Offset="0.5"/><GradientStop Color="#2C1E3A" Offset="1"/></LinearGradientBrush></Border.BorderBrush>
       <Grid Margin="16,18,16,16">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <StackPanel Grid.Row="0" Margin="4,0,0,22">
-          <Image x:Name="LogoImg" Height="122" HorizontalAlignment="Left" Margin="-8,-10,0,2" RenderOptions.BitmapScalingMode="HighQuality"/>
-          <TextBlock Text="NVIDIA RTX · AMD em teste" Foreground="{StaticResource Subtle}" FontSize="11.5" Margin="1,2,0,0"/>
+        <StackPanel Grid.Row="0" Margin="0,-6,0,18">
+          <Image x:Name="LogoImg" Height="206" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.Effect><DropShadowEffect Color="#FF2BA8" BlurRadius="28" ShadowDepth="0" Opacity="0.55"/></Image.Effect>
+          </Image>
+          <TextBlock Text="LAUNCHER  ·  NVIDIA RTX  ·  AMD EM TESTE" Foreground="{StaticResource Subtle}" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,8,0,0"/>
         </StackPanel>
         <StackPanel Grid.Row="1">
           <RadioButton x:Name="NavPlay" GroupName="nav" Style="{StaticResource Nav}" IsChecked="True">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x25B6;" FontSize="11" Margin="0,2,12,0" Foreground="#00C8FF"/><TextBlock Text="Jogar" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x25B6;" FontSize="11" Margin="0,2,12,0" Foreground="#FF2BA8"/><TextBlock Text="Jogar" FontSize="14" FontWeight="SemiBold"/></StackPanel>
           </RadioButton>
           <RadioButton x:Name="NavGraphics" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2699;" FontSize="13" Margin="0,0,11,0" Foreground="#7FE3FF"/><TextBlock Text="Gráficos Avançados" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2699;" FontSize="13" Margin="0,0,11,0" Foreground="#FF8FD6"/><TextBlock Text="Gráficos Avançados" FontSize="14" FontWeight="SemiBold"/></StackPanel>
           </RadioButton>
           <RadioButton x:Name="NavFixes" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2714;" FontSize="12" Margin="0,1,11,0" Foreground="#7FE3FF"/><TextBlock Text="Correções realizadas" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2714;" FontSize="12" Margin="0,1,11,0" Foreground="#FF8FD6"/><TextBlock Text="Correções realizadas" FontSize="14" FontWeight="SemiBold"/></StackPanel>
           </RadioButton>
           <RadioButton x:Name="NavAbout" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2139;" FontSize="13" Margin="0,0,12,0" Foreground="#7FE3FF"/><TextBlock Text="Sobre e créditos" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2139;" FontSize="13" Margin="0,0,12,0" Foreground="#FF8FD6"/><TextBlock Text="Sobre e créditos" FontSize="14" FontWeight="SemiBold"/></StackPanel>
           </RadioButton>
           <RadioButton x:Name="NavGuide" GroupName="nav" Style="{StaticResource Nav}">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2691;" FontSize="13" Margin="0,0,11,0" Foreground="#7FE3FF"/><TextBlock Text="Orientações" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2691;" FontSize="13" Margin="0,0,11,0" Foreground="#FF8FD6"/><TextBlock Text="Orientações" FontSize="14" FontWeight="SemiBold"/></StackPanel>
           </RadioButton>
 <!-- >>> SO-NO-ZIP -->
           <RadioButton x:Name="NavSupport" GroupName="nav" Style="{StaticResource Nav}" Visibility="Collapsed">
-            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2665;" FontSize="13" Margin="0,0,11,0" Foreground="#00C8FF"/><TextBlock Text="Apoie meu projeto" FontSize="14" FontWeight="SemiBold"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#x2665;" FontSize="13" Margin="0,0,11,0" Foreground="#FF2BA8"/><TextBlock Text="Apoie meu projeto" FontSize="14" FontWeight="SemiBold"/></StackPanel>
           </RadioButton>
 <!-- <<< SO-NO-ZIP -->
         </StackPanel>
@@ -253,13 +281,13 @@ if (Test-Path $stateFile) {
           <Button x:Name="UpdateBox" Cursor="Hand" Visibility="Collapsed" Margin="0,0,0,10">
             <Button.Template>
               <ControlTemplate TargetType="Button">
-                <Border x:Name="b" Background="#0E1F27" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                <Border x:Name="b" Background="#2A0F2A" BorderBrush="#FF2BA8" BorderThickness="1" CornerRadius="8" Padding="12,8">
                   <StackPanel>
-                    <TextBlock Text="{TemplateBinding Tag}" Foreground="#7FE3FF" FontWeight="Bold" FontSize="12.5" TextWrapping="Wrap"/>
-                    <TextBlock Text="Clique para atualizar agora" Foreground="#A3A3B5" FontSize="11"/>
+                    <TextBlock Text="{TemplateBinding Tag}" Foreground="#FF8FD6" FontWeight="Bold" FontSize="12.5" TextWrapping="Wrap"/>
+                    <TextBlock Text="Clique para atualizar agora" Foreground="#B3A6C2" FontSize="11"/>
                   </StackPanel>
                 </Border>
-                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#163644"/></Trigger></ControlTemplate.Triggers>
+                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#3D1240"/></Trigger></ControlTemplate.Triggers>
               </ControlTemplate>
             </Button.Template>
           </Button>
@@ -267,18 +295,18 @@ if (Test-Path $stateFile) {
           <Button x:Name="BtnServer" Cursor="Hand" Margin="0,0,0,10">
             <Button.Template>
               <ControlTemplate TargetType="Button">
-                <Border x:Name="b" Background="#1B1D33" BorderBrush="#5865F2" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                <Border x:Name="b" Background="#24140F" BorderBrush="#FF7A2F" BorderThickness="1" CornerRadius="8" Padding="12,8">
                   <StackPanel>
-                    <TextBlock Text="Ajuda no GitHub" Foreground="#AAB2FF" FontWeight="Bold" FontSize="12.5"/>
-                    <TextBlock Text="Issues, novidades e downloads" Foreground="#A3A3B5" FontSize="11"/>
+                    <TextBlock Text="Ajuda no GitHub" Foreground="#FFB37A" FontWeight="Bold" FontSize="12.5"/>
+                    <TextBlock Text="Issues, novidades e downloads" Foreground="#B3A6C2" FontSize="11"/>
                   </StackPanel>
                 </Border>
-                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2A2E57"/></Trigger></ControlTemplate.Triggers>
+                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#3A1F12"/></Trigger></ControlTemplate.Triggers>
               </ControlTemplate>
             </Button.Template>
           </Button>
-          <Border Background="#12171C" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="12,9">
-            <TextBlock FontSize="12" Foreground="{StaticResource Muted}"><Run Text="VICY67" Foreground="#7FE3FF" FontWeight="Bold"/><Run x:Name="VerRun" Text="" Foreground="#7FE3FF" FontWeight="Bold"/><LineBreak/><Run Text="GelattoGames · Silveira Software" Foreground="#7C7C8E" FontSize="11"/></TextBlock>
+          <Border Background="#1A1222" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="12,9">
+            <TextBlock FontSize="12" Foreground="{StaticResource Muted}"><Run Text="VICY67" Foreground="#FF8FD6" FontWeight="Bold"/><Run x:Name="VerRun" Text="" Foreground="#FF8FD6" FontWeight="Bold"/><LineBreak/><Run Text="GelattoGames · Silveira Software" Foreground="#85779A" FontSize="11"/></TextBlock>
           </Border>
         </StackPanel>
       </Grid>
@@ -300,24 +328,24 @@ if (Test-Path $stateFile) {
       <ScrollViewer x:Name="PagePlay" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
-          <TextBlock Text="Jogar" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Jogar" FontSize="32" FontWeight="Black" Foreground="{StaticResource Chrome}"/>
           <TextBlock x:Name="PlayHint" Style="{StaticResource Hint}" FontSize="13" Margin="0,4,0,20" Text="Feito para RTX séries 2000/3000/4000/5000, com suporte experimental a AMD. Escolha como jogar e clique em JOGAR. O F10 dentro do jogo ajusta o resto na hora."/>
           <!-- ETAPA 74: aviso para placas que nao sao NVIDIA (o VODKA nao da suporte) -->
-          <Border x:Name="GpuWarn" Background="#0F2630" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,0,0,14" Visibility="Collapsed">
+          <Border x:Name="GpuWarn" Background="#2A0F2A" BorderBrush="#FF2BA8" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,0,0,14" Visibility="Collapsed">
             <StackPanel>
-              <TextBlock x:Name="GpuWarnTitle" Text="Sua placa de vídeo não é suportada" FontSize="15" FontWeight="SemiBold" Foreground="#7FE3FF"/>
+              <TextBlock x:Name="GpuWarnTitle" Text="Sua placa de vídeo não é suportada" FontSize="15" FontWeight="SemiBold" Foreground="#FF8FD6"/>
               <TextBlock x:Name="GpuWarnText" Style="{StaticResource Hint}" FontSize="13"/>
-              <TextBlock x:Name="GpuWarnMore" Style="{StaticResource Hint}" FontSize="13"><Run Text="Outras versões do Larp, por placa: "/><Hyperlink x:Name="GpuWarnLink" NavigateUri="https://github.com/larpcity/larp/releases" Foreground="#7FE3FF">github.com/larpcity/larp/releases</Hyperlink></TextBlock>
+              <TextBlock x:Name="GpuWarnMore" Style="{StaticResource Hint}" FontSize="13"><Run Text="Outras versões do Larp, por placa: "/><Hyperlink x:Name="GpuWarnLink" NavigateUri="https://github.com/larpcity/larp/releases" Foreground="#FF8FD6">github.com/larpcity/larp/releases</Hyperlink></TextBlock>
             </StackPanel>
           </Border>
 
           <!-- ETAPA 95: teclas dentro do jogo. O F9 tem tres toques nos dois nucleos: FPS, painel completo, desligado -->
-          <Border Background="#0E1316" BorderBrush="#152A35" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,14">
+          <Border Background="#150C1A" BorderBrush="#3A1840" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,14">
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="1.15*"/></Grid.ColumnDefinitions>
-              <Border Background="#15212A" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F10" FontSize="13" FontWeight="Bold" Foreground="#7FE3FF"/></Border>
+              <Border Background="#2A1530" BorderBrush="#FF2BA8" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F10" FontSize="13" FontWeight="Bold" Foreground="#FF8FD6"/></Border>
               <TextBlock Grid.Column="1" Style="{StaticResource Hint}" Margin="0,0,18,0" VerticalAlignment="Center" Text="Abre as configurações gráficas dentro do jogo. Aperte de novo para fechar."/>
-              <Border Grid.Column="2" Background="#15212A" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F9" FontSize="13" FontWeight="Bold" Foreground="#7FE3FF"/></Border>
+              <Border Grid.Column="2" Background="#2A1530" BorderBrush="#FF2BA8" BorderThickness="1" CornerRadius="5" Padding="9,3" VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="F9" FontSize="13" FontWeight="Bold" Foreground="#FF8FD6"/></Border>
               <TextBlock Grid.Column="3" Style="{StaticResource Hint}" Margin="0" VerticalAlignment="Center" Text="Mostra o FPS. Aperte de novo para ver o painel completo e mais uma vez para desligar."/>
             </Grid>
           </Border>
@@ -327,8 +355,8 @@ if (Test-Path $stateFile) {
             <StackPanel>
               <Grid Margin="0,-4,10,8">
                 <TextBlock Style="{StaticResource Section}" Margin="0" VerticalAlignment="Center" Text="GERAÇÃO DE QUADROS"/>
-                <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,156,0" FontSize="12" Foreground="{StaticResource Muted}"><Run Text="Recomendado: "/><Run Text="ligada" Foreground="#7FE3FF" FontWeight="SemiBold"/></TextBlock>
-                <Border HorizontalAlignment="Right" Background="#12171C" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="2">
+                <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,156,0" FontSize="12" Foreground="{StaticResource Muted}"><Run Text="Recomendado: "/><Run Text="ligada" Foreground="#FF8FD6" FontWeight="SemiBold"/></TextBlock>
+                <Border HorizontalAlignment="Right" Background="#1A1222" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="2">
                   <StackPanel Orientation="Horizontal">
                     <RadioButton x:Name="FgOn" GroupName="fg" Style="{StaticResource Switch}" IsChecked="True"><TextBlock Text="Ligada" FontSize="12" FontWeight="SemiBold"/></RadioButton>
                     <RadioButton x:Name="FgOff" GroupName="fg" Style="{StaticResource Switch}"><TextBlock Text="Desligada" FontSize="12" FontWeight="SemiBold"/></RadioButton>
@@ -340,14 +368,14 @@ if (Test-Path $stateFile) {
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                   <StackPanel>
-                    <TextBlock Style="{StaticResource Title}" FontSize="17"><Run Text="MFG Super Motion"/><Run Text="  ·  DLSS Frame Generation" Foreground="#7FE3FF" FontSize="13"/></TextBlock>
+                    <TextBlock Style="{StaticResource Title}" FontSize="17"><Run Text="MFG Super Motion"/><Run Text="  ·  DLSS Frame Generation" Foreground="#FF8FD6" FontSize="13"/></TextBlock>
                     <TextBlock Style="{StaticResource Hint}" Text="O DLSS Frame Generation da NVIDIA liberado nas RTX 2000 e 3000. Usa o movimento e a profundidade reais do jogo: a sensação de fluidez mais forte do VICY67, até 6x."/>
                   </StackPanel>
-                  <Border x:Name="DlssBadge" Grid.Column="1" Style="{StaticResource Badge}" VerticalAlignment="Top" Margin="12,2,0,0" Padding="9,3"><TextBlock Text="RECOMENDADO" FontSize="10.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border>
+                  <Border x:Name="DlssBadge" Grid.Column="1" Style="{StaticResource Badge}" VerticalAlignment="Top" Margin="12,2,0,0" Padding="9,3"><TextBlock Text="RECOMENDADO" FontSize="10.5" FontWeight="Bold" Foreground="#FFFFFF"/></Border>
                 </Grid>
               </RadioButton>
 
-              <Border x:Name="PresetBox" Background="#0D1114" BorderBrush="#152A35" BorderThickness="1" CornerRadius="8" Padding="14,4,4,4" Margin="16,0,10,12">
+              <Border x:Name="PresetBox" Background="#120A18" BorderBrush="#3A1840" BorderThickness="1" CornerRadius="8" Padding="14,4,4,4" Margin="16,0,10,12">
                 <StackPanel>
                   <TextBlock Style="{StaticResource Section}" Margin="0,8,0,8" Text="ESTILO DO MFG SUPER MOTION"/>
                   <UniformGrid Columns="2">
@@ -359,7 +387,7 @@ if (Test-Path $stateFile) {
                     </RadioButton>
                     <RadioButton x:Name="PresetA" GroupName="preset" Style="{StaticResource CardOption}">
                       <StackPanel>
-                        <WrapPanel><TextBlock Style="{StaticResource Title}" Text="Fluidez alta, imagem mais limpa" Margin="0,0,8,0"/><Border Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
+                        <WrapPanel><TextBlock Style="{StaticResource Title}" Text="Fluidez alta, imagem mais limpa" Margin="0,0,8,0"/><Border Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/></Border></WrapPanel>
                         <TextBlock Style="{StaticResource Hint}" Text="Modelo completo: fios, bordas e o personagem mais definidos, com movimento um pouco menos suave."/>
                       </StackPanel>
                     </RadioButton>
@@ -371,25 +399,25 @@ if (Test-Path $stateFile) {
               <UniformGrid x:Name="OtherGenGrid" Columns="2">
                 <RadioButton x:Name="ModeNative" GroupName="mode" Style="{StaticResource CardOption}">
                   <StackPanel>
-                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="DLSS FG nativo" Margin="0,0,8,0"/><Border x:Name="NativeBadge" Style="{StaticResource Badge}" Margin="0,2,0,0" Visibility="Collapsed"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
+                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="DLSS FG nativo" Margin="0,0,8,0"/><Border x:Name="NativeBadge" Style="{StaticResource Badge}" Margin="0,2,0,0" Visibility="Collapsed"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/></Border></WrapPanel>
                     <TextBlock x:Name="NativeHint" Style="{StaticResource Hint}" Text="Tem RTX 40 ou 50? Esta é a melhor opção possível: usa o Frame Generation nativo da sua placa, sem mods. RTX 50 até 6x, RTX 40 em 2x."/>
                   </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="ModeMvfg" GroupName="mode" Style="{StaticResource CardOption}" Visibility="Collapsed">
                   <StackPanel>
-                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="MVFG" Margin="0,0,8,0"/><Border x:Name="MvfgBadge" Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
+                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="MVFG" Margin="0,0,8,0"/><Border x:Name="MvfgBadge" Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/></Border></WrapPanel>
                     <TextBlock Style="{StaticResource Hint}" Text="O gerador de quadros do Larp, que não depende da marca da placa. Vai até 6x. Quanto menos, mais limpa a imagem."/>
                   </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="ModeXess" GroupName="mode" Style="{StaticResource CardOption}" Visibility="Collapsed">
                   <StackPanel>
-                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="XeSS FG" Margin="0,0,8,0"/><Border x:Name="XessBadge" Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
+                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="XeSS FG" Margin="0,0,8,0"/><Border x:Name="XessBadge" Style="{StaticResource Badge}" Margin="0,2,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/></Border></WrapPanel>
                     <TextBlock Style="{StaticResource Hint}" Text="O gerador de quadros da Intel, que também funciona em placas AMD. Só 2x."/>
                   </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="ModeFsr" GroupName="mode" Style="{StaticResource CardOption}">
                   <StackPanel>
-                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="FSR 3 FG" Margin="0,0,8,0"/><Border x:Name="FsrBadge" Style="{StaticResource Badge}" Margin="0,2,0,0" Visibility="Collapsed"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></WrapPanel>
+                    <WrapPanel><TextBlock Style="{StaticResource Title}" Text="FSR 3 FG" Margin="0,0,8,0"/><Border x:Name="FsrBadge" Style="{StaticResource Badge}" Margin="0,2,0,0" Visibility="Collapsed"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/></Border></WrapPanel>
                     <TextBlock Style="{StaticResource Hint}" Text="O gerador de quadros da AMD (FSR). Imagem boa e leve, mas só 2x."/>
                   </StackPanel>
                 </RadioButton>
@@ -407,7 +435,7 @@ if (Test-Path $stateFile) {
                 <StackPanel x:Name="MultPanel" Orientation="Horizontal">
                   <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="2x"><TextBlock Text="2x" FontWeight="SemiBold"/></RadioButton>
                   <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="3x"><TextBlock Text="3x" FontWeight="SemiBold"/></RadioButton>
-                  <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="4x"><StackPanel Orientation="Horizontal"><TextBlock Text="4x" FontWeight="SemiBold" VerticalAlignment="Center"/><Border x:Name="Mult4Badge" Style="{StaticResource Badge}" Margin="8,0,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></StackPanel></RadioButton>
+                  <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="4x"><StackPanel Orientation="Horizontal"><TextBlock Text="4x" FontWeight="SemiBold" VerticalAlignment="Center"/><Border x:Name="Mult4Badge" Style="{StaticResource Badge}" Margin="8,0,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/></Border></StackPanel></RadioButton>
                   <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="5x"><TextBlock Text="5x" FontWeight="SemiBold"/></RadioButton>
                   <RadioButton GroupName="mult" Style="{StaticResource Pill}" Tag="6x"><TextBlock Text="6x" FontWeight="SemiBold"/></RadioButton>
                 </StackPanel>
@@ -440,7 +468,7 @@ if (Test-Path $stateFile) {
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="PREPARO DOS SHADERS"/>
               <StackPanel Orientation="Horizontal">
-                <RadioButton x:Name="PrepFull" GroupName="prepmode" Style="{StaticResource Pill}"><StackPanel Orientation="Horizontal"><TextBlock Text="Completo" FontWeight="SemiBold" VerticalAlignment="Center"/><Border Style="{StaticResource Badge}" Margin="8,0,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></StackPanel></RadioButton>
+                <RadioButton x:Name="PrepFull" GroupName="prepmode" Style="{StaticResource Pill}"><StackPanel Orientation="Horizontal"><TextBlock Text="Completo" FontWeight="SemiBold" VerticalAlignment="Center"/><Border Style="{StaticResource Badge}" Margin="8,0,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#FFFFFF"/></Border></StackPanel></RadioButton>
                 <RadioButton x:Name="PrepFast" GroupName="prepmode" Style="{StaticResource Pill}"><TextBlock Text="Rápido" FontWeight="SemiBold"/></RadioButton>
                 <RadioButton x:Name="PrepOff" GroupName="prepmode" Style="{StaticResource Pill}"><TextBlock Text="Desligado" FontWeight="SemiBold"/></RadioButton>
               </StackPanel>
@@ -454,7 +482,7 @@ if (Test-Path $stateFile) {
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center">
                 <TextBlock Style="{StaticResource Section}" Margin="0,0,0,4" Text="PASTA DO JOGO"/>
-                <TextBlock x:Name="GameDirText" FontSize="13" Foreground="#F2F2F5" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="GameDirText" FontSize="13" Foreground="#F7F2FA" TextTrimming="CharacterEllipsis"/>
               </StackPanel>
               <Button x:Name="BtnGameDir" Grid.Column="1" Style="{StaticResource Btn}" Content="Trocar pasta" VerticalAlignment="Center" FontSize="12.5"/>
             </Grid>
@@ -466,19 +494,19 @@ if (Test-Path $stateFile) {
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                 <TextBlock Style="{StaticResource Section}" Margin="0,0,0,4" Text="SAVES"/>
-                <TextBlock x:Name="SaveText" FontSize="13" Foreground="#F2F2F5" TextWrapping="Wrap"/>
+                <TextBlock x:Name="SaveText" FontSize="13" Foreground="#F7F2FA" TextWrapping="Wrap"/>
                 <TextBlock Style="{StaticResource Hint}" FontSize="12" Text="Importar traz o save de outra pasta do VICY67, VICY67, Larp ou VODKA. O save atual vira backup antes."/>
               </StackPanel>
               <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button x:Name="BtnSaveOpen" Style="{StaticResource Btn}" Content="Abrir pasta" FontSize="12.5" Margin="0,0,8,0"/>
-                <Button x:Name="BtnSaveImport" Style="{StaticResource Btn}" FontSize="12.5"><TextBlock Text="Importar save" FontWeight="SemiBold" Foreground="#7FE3FF"/></Button>
+                <Button x:Name="BtnSaveImport" Style="{StaticResource Btn}" FontSize="12.5"><TextBlock Text="Importar save" FontWeight="SemiBold" Foreground="#FF8FD6"/></Button>
               </StackPanel>
             </Grid>
           </Border>
 
-          <Border Background="#0E1316" BorderBrush="#152A35" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,6">
+          <Border Background="#150C1A" BorderBrush="#3A1840" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,6">
             <TextBlock Style="{StaticResource Hint}" Margin="0">
-              <Run Text="Dicas:" Foreground="#7FE3FF" FontWeight="Bold"/>
+              <Run Text="Dicas:" Foreground="#FF8FD6" FontWeight="Bold"/>
               <Run Text=" o F10 dentro do jogo continua ajustando tudo na hora. Feche Discord e navegador para sobrar RAM. Se algo ficar estranho, use Restaurar padrão com o jogo fechado."/>
             </TextBlock>
           </Border>
@@ -489,7 +517,7 @@ if (Test-Path $stateFile) {
       <Grid x:Name="PageGraphics" Grid.Row="1" Margin="34,0,22,0" Visibility="Collapsed">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
         <StackPanel Grid.Row="0">
-          <TextBlock Text="Gráficos Avançados" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Gráficos Avançados" FontSize="32" FontWeight="Black" Foreground="{StaticResource Chrome}"/>
           <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,4,0,14" Text="As mesmas opções gráficas do F10, para ajustar antes de abrir o jogo. Cada mudança é salva na hora no settings.ini. Padrão do jogo: deixa o valor que o jogo usaria. Geração de quadros e multiplicador ficam na aba Jogar."/>
           <WrapPanel x:Name="GraphicsTabs" Margin="0,0,0,8"/>
         </StackPanel>
@@ -502,14 +530,14 @@ if (Test-Path $stateFile) {
       <ScrollViewer x:Name="PageGuide" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10" Visibility="Collapsed">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
-          <TextBlock Text="Orientações" FontSize="30" FontWeight="Bold" Margin="0,0,0,6"/>
+          <TextBlock Text="Orientações" FontSize="32" FontWeight="Black" Foreground="{StaticResource Chrome}" Margin="0,0,0,6"/>
           <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,18" Text="Tudo o que ajuda o jogo a rodar liso e sem travadas na nossa build."/>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,12">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="1. ARQUIVO DE PAGINAÇÃO NO DISCO LOCAL C: (O MAIS IMPORTANTE)"/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="0,0,0,6" Text="O jogo usa muita memória. Quando a RAM enche, o Windows usa o arquivo de paginação no lugar dela. Se ele estiver num HD comum ou em outro disco, o jogo congela e engasga."/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="0,0,0,6" Text="Altamente recomendado: deixe o arquivo de paginação só no Disco Local C:, de preferência num SSD NVMe, o mesmo do jogo. Deixe uns 40 GB livres no C:."/>
-              <TextBlock x:Name="GuidePagefile" Style="{StaticResource Hint}" FontSize="13.5" Foreground="#7FE3FF" Margin="0,2,0,10" TextWrapping="Wrap"/>
+              <TextBlock x:Name="GuidePagefile" Style="{StaticResource Hint}" FontSize="13.5" Foreground="#FF8FD6" Margin="0,2,0,10" TextWrapping="Wrap"/>
               <TextBlock Style="{StaticResource Section}" Margin="0,4,0,8" Text="COMO TROCAR"/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="0,0,0,4" Text="1.  Aperte Win + R, digite sysdm.cpl e aperte Enter."/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="0,0,0,4" Text="2.  Na aba Avançado, em Desempenho, clique em Configurações."/>
@@ -572,7 +600,7 @@ if (Test-Path $stateFile) {
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                 <TextBlock Style="{StaticResource Section}" Margin="0,0,0,6" Text="DÚVIDAS E AJUDA"/>
-                <TextBlock Style="{StaticResource Hint}" FontSize="13.5"><Run Text="Precisa de ajuda ou tem alguma dúvida? Abra uma issue no GitHub do VICY67: "/><Run Text="github.com/GelattoGames/VICY67" Foreground="#7FE3FF" FontWeight="Bold"/></TextBlock>
+                <TextBlock Style="{StaticResource Hint}" FontSize="13.5"><Run Text="Precisa de ajuda ou tem alguma dúvida? Abra uma issue no GitHub do VICY67: "/><Run Text="github.com/GelattoGames/VICY67" Foreground="#FF8FD6" FontWeight="Bold"/></TextBlock>
               </StackPanel>
               <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button x:Name="BtnServerGuide" Style="{StaticResource Btn}" Content="Abrir Issues" FontSize="12.5" Margin="0,0,8,0"/>
@@ -585,75 +613,75 @@ if (Test-Path $stateFile) {
       <ScrollViewer x:Name="PageFixes" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="34,0,12,10" Visibility="Collapsed">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
-          <TextBlock Text="Correções realizadas" FontSize="30" FontWeight="Bold" Margin="0,0,0,6"/>
+          <TextBlock Text="Correções realizadas" FontSize="32" FontWeight="Black" Foreground="{StaticResource Chrome}" Margin="0,0,0,6"/>
           <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,18" Text="Tudo o que foi corrigido e melhorado até agora, herdado do StivenLVDK, incluindo erros do VODKA e do Larp que a build resolveu."/>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,10">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="DESEMPENHO E ESTABILIDADE"/>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Menos engasgos durante o jogo."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Correção oficial da NVIDIA para os blocos que apareciam nas sombras do sol."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Menos uso de memória RAM: acabou com os congelamentos em PCs com 16 GB."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Shaders compilados em 4 threads: a primeira abertura fica mais rápida."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Núcleo trocado para o VODKA, mais rápido e estável, e atualizado para a versão 0.6.3."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Suporte experimental a placas AMD: o launcher detecta a placa e abre o núcleo do Larp nas AMD e o VODKA nas NVIDIA."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Núcleo para AMD trocado para o larp-amd 4.7.3, com todas as nossas melhorias mantidas."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Abertura em uns 10 segundos depois da primeira vez (VODKA 0.5.5)."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Mais pipelines preparados no carregamento, para reduzir travadas em cutscenes e áreas movimentadas (VODKA 0.6.0). Quanto mais RAM livre, melhor."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigidas a franja colorida na beira da água e geometrias inválidas no ray tracing (VODKA 0.6.0)."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigidos os blocos brancos e rosa na fumaça das boates (VODKA 0.6.1)."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Menos travadas ao mirar, dar zoom e em tiroteios (VODKA 0.6.1 e 0.6.2)."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="O menu inicial responde enquanto os pipelines compilam (VODKA 0.6.3)."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigida a fumaça e as explosões vermelhas/laranja à noite e em lugares fechados."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigido o chuviscado que aparecia no DLSS Ray Reconstruction."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Novas resoluções 16:10 (1920x1200, 2560x1600 e outras)."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Resolução até 4K fácil de escolher no launcher e também no F10, em NVIDIA e AMD."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="DLSS padrão em Balanceado: melhor equilíbrio entre imagem e FPS."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Menos engasgos durante o jogo."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Correção oficial da NVIDIA para os blocos que apareciam nas sombras do sol."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Menos uso de memória RAM: acabou com os congelamentos em PCs com 16 GB."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Shaders compilados em 4 threads: a primeira abertura fica mais rápida."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Núcleo trocado para o VODKA, mais rápido e estável, e atualizado para a versão 0.6.3."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Suporte experimental a placas AMD: o launcher detecta a placa e abre o núcleo do Larp nas AMD e o VODKA nas NVIDIA."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Núcleo para AMD trocado para o larp-amd 4.7.3, com todas as nossas melhorias mantidas."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Abertura em uns 10 segundos depois da primeira vez (VODKA 0.5.5)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Mais pipelines preparados no carregamento, para reduzir travadas em cutscenes e áreas movimentadas (VODKA 0.6.0). Quanto mais RAM livre, melhor."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigidas a franja colorida na beira da água e geometrias inválidas no ray tracing (VODKA 0.6.0)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigidos os blocos brancos e rosa na fumaça das boates (VODKA 0.6.1)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Menos travadas ao mirar, dar zoom e em tiroteios (VODKA 0.6.1 e 0.6.2)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="O menu inicial responde enquanto os pipelines compilam (VODKA 0.6.3)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigida a fumaça e as explosões vermelhas/laranja à noite e em lugares fechados."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigido o chuviscado que aparecia no DLSS Ray Reconstruction."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Novas resoluções 16:10 (1920x1200, 2560x1600 e outras)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Resolução até 4K fácil de escolher no launcher e também no F10, em NVIDIA e AMD."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="DLSS padrão em Balanceado: melhor equilíbrio entre imagem e FPS."/></Grid>
             </StackPanel>
           </Border>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,10">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="GERAÇÃO DE QUADROS"/>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="MFG Super Motion: o DLSS Frame Generation liberado nas RTX 2000 e 3000."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Geração de quadros liberada até 6x (o VODKA oficial vai até 4x)."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Estilo &quot;Fluidez alta, imagem mais limpa&quot; (modelo completo) como padrão recomendado."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="DLSS FG nativo para RTX 40 e 50, sem mods. Nas RTX 50, já vem marcado e vai até 6x."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="XeSS FG, o gerador da Intel, nas placas AMD (2x). O MVFG continua, até 6x."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Chave para desligar a geração de quadros direto no launcher, em NVIDIA e AMD."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="O 6x não cai mais para 4x quando o Frame Generation é religado (depois de um Alt+Tab, por exemplo)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="MFG Super Motion: o DLSS Frame Generation liberado nas RTX 2000 e 3000."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Geração de quadros liberada até 6x (o VODKA oficial vai até 4x)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Estilo &quot;Fluidez alta, imagem mais limpa&quot; (modelo completo) como padrão recomendado."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="DLSS FG nativo para RTX 40 e 50, sem mods. Nas RTX 50, já vem marcado e vai até 6x."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="XeSS FG, o gerador da Intel, nas placas AMD (2x). O MVFG continua, até 6x."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Chave para desligar a geração de quadros direto no launcher, em NVIDIA e AMD."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="O 6x não cai mais para 4x quando o Frame Generation é religado (depois de um Alt+Tab, por exemplo)."/></Grid>
             </StackPanel>
           </Border>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,10">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="MENU F10 E PAINEL F9"/>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="F10, painel F9 e aviso de compilação traduzidos para português, com 25 opções que faltavam."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="F10 com visual novo (o do Larp): abas no topo e a explicação de cada opção ao lado. A tecla M volta para o menu clássico."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigido o travamento ao mexer nas opções do F10 com as setas."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Setas mudam a opção na hora; LB/RB (ou Q/E) trocam de aba."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigido o jogo sem controle depois de fechar o F10 (precisava clicar para voltar a jogar)."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="O rodapé do F10 mostra os botões do controle quando ele está ligado."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Painel F9 com o FPS da geração de quadros em destaque e o FPS base do jogo ao lado."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="F10, painel F9 e aviso de compilação traduzidos para português, com 25 opções que faltavam."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="F10 com visual novo (o do Larp): abas no topo e a explicação de cada opção ao lado. A tecla M volta para o menu clássico."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigido o travamento ao mexer nas opções do F10 com as setas."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Setas mudam a opção na hora; LB/RB (ou Q/E) trocam de aba."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigido o jogo sem controle depois de fechar o F10 (precisava clicar para voltar a jogar)."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="O rodapé do F10 mostra os botões do controle quando ele está ligado."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Painel F9 com o FPS da geração de quadros em destaque e o FPS base do jogo ao lado."/></Grid>
             </StackPanel>
           </Border>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,10">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="CONTROLE E MOUSE"/>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Um analógico com drift leve não trava mais o controle nem troca os ícones da tela para o teclado."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Com o controle ligado, os ícones do jogo ficam sempre os do controle."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Cursor do Windows escondido no jogo, no mapa e nos menus quando o controle está em uso."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Um analógico com drift leve não trava mais o controle nem troca os ícones da tela para o teclado."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Com o controle ligado, os ícones do jogo ficam sempre os do controle."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Cursor do Windows escondido no jogo, no mapa e nos menus quando o controle está em uso."/></Grid>
             </StackPanel>
           </Border>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,10">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="LAUNCHER"/>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Launcher próprio do VICY67, em preto e rosa, com a escolha da pasta do jogo."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Gráficos Avançados: mais de 100 opções gráficas em abas por categoria, para ajustar fora do jogo."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Aviso quando sai uma versão nova, e pacote de atualização para quem já tem a build."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Importar save acha sozinho os saves do Larp, do LarpCity e do VODKA, e faz backup do atual antes."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigida a confirmação do Importar save, que dizia 0 jogos salvos mesmo quando havia save."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Aviso do Agendamento de GPU acelerado por hardware, sem o falso &quot;desligado&quot;."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="&quot;Restaurar padrão&quot; volta tudo ao padrão do VICY67, inclusive o menu F10 novo."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Título da janela do jogo com o nome VICY67."/></Grid>
-              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#00C8FF" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="AMD (experimental): F9, F10 e aviso de compilação com o mesmo visual preto e rosa da versão NVIDIA."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Launcher próprio do VICY67, em preto e rosa, com a escolha da pasta do jogo."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Gráficos Avançados: mais de 100 opções gráficas em abas por categoria, para ajustar fora do jogo."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Aviso quando sai uma versão nova, e pacote de atualização para quem já tem a build."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Importar save acha sozinho os saves do Larp, do LarpCity e do VODKA, e faz backup do atual antes."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Corrigida a confirmação do Importar save, que dizia 0 jogos salvos mesmo quando havia save."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Aviso do Agendamento de GPU acelerado por hardware, sem o falso &quot;desligado&quot;."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="&quot;Restaurar padrão&quot; volta tudo ao padrão do VICY67, inclusive o menu F10 novo."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="Título da janela do jogo com o nome VICY67."/></Grid>
+              <Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="&#x2714;" Foreground="#FF2BA8" FontSize="11" Margin="0,2,0,0"/><TextBlock Grid.Column="1" Style="{StaticResource Hint}" FontSize="13.5" TextWrapping="Wrap" Text="AMD (experimental): F9, F10 e aviso de compilação com o mesmo visual preto e rosa da versão NVIDIA."/></Grid>
             </StackPanel>
           </Border>
         </StackPanel>
@@ -662,11 +690,11 @@ if (Test-Path $stateFile) {
       <ScrollViewer x:Name="PageSupport" Grid.Row="1" VerticalScrollBarVisibility="Hidden" Padding="34,0,30,10" Visibility="Collapsed">
         <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PinkBar}"/></ScrollViewer.Resources>
         <StackPanel>
-          <TextBlock FontSize="30" FontWeight="Bold" Margin="0,0,0,6"><Run Text="Apoie meu projeto"/><Run Text="  (opcional)" FontSize="17" FontWeight="Normal" Foreground="#A3A3B5"/></TextBlock>
+          <TextBlock FontSize="30" FontWeight="Bold" Margin="0,0,0,6"><Run Text="Apoie meu projeto"/><Run Text="  (opcional)" FontSize="17" FontWeight="Normal" Foreground="#B3A6C2"/></TextBlock>
           <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,18" Text="O VICY67 é gratuito para todos. Esta página é só para quem quiser dar uma força."/>
           <Border Style="{StaticResource Panel}" Padding="20,18,20,18">
             <StackPanel>
-              <TextBlock Style="{StaticResource Section}" Foreground="#00C8FF" Text="MUITO OBRIGADO POR ESTAR AQUI!"/>
+              <TextBlock Style="{StaticResource Section}" Foreground="#FF2BA8" Text="MUITO OBRIGADO POR ESTAR AQUI!"/>
               <TextBlock Style="{StaticResource Hint}" FontSize="14" Text="Fico muito feliz que você esteja usando o VICY67. Só de você jogar e me contar o que achou, já me ajuda bastante."/>
               <TextBlock Style="{StaticResource Hint}" FontSize="14" Margin="0,10,0,0" Text="Eu cuido de tudo sozinho, no meu tempo livre e com muito carinho: a programação, os testes, a tradução, os vídeos e o suporte no servidor do Discord."/>
               <TextBlock Style="{StaticResource Hint}" FontSize="14" Margin="0,10,0,0" Text="Para programar e recompilar a build, conto com ferramentas de inteligência artificial, que são pagas. Hoje esses gastos saem do meu bolso, e faço isso com gosto, porque amo este projeto e a franquia GTA fez parte da minha infância."/>
@@ -680,21 +708,21 @@ if (Test-Path $stateFile) {
                 <Image x:Name="PixImg" Width="200" Height="200" RenderOptions.BitmapScalingMode="HighQuality"/>
               </Border>
               <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <TextBlock Style="{StaticResource Section}" Foreground="#00C8FF" Text="SE QUISER ME INCENTIVAR A CONTINUAR"/>
+                <TextBlock Style="{StaticResource Section}" Foreground="#FF2BA8" Text="SE QUISER ME INCENTIVAR A CONTINUAR"/>
                 <TextBlock Style="{StaticResource Hint}" FontSize="14" Text="Se gostou do meu trabalho e quiser fazer um agrado, fique à vontade para usar o Pix ao lado, com o valor que preferir. Qualquer ajuda é recebida com muita gratidão e me anima a continuar melhorando o projeto. A build e o suporte são os mesmos para todo mundo."/>
-                <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,12,0,0"><Run Text="Por segurança, confira o nome no app do banco: "/><Run Text="Silveira Software" Foreground="#7FE3FF" FontWeight="Bold"/></TextBlock>
+                <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,12,0,0"><Run Text="Por segurança, confira o nome no app do banco: "/><Run Text="Silveira Software" Foreground="#FF8FD6" FontWeight="Bold"/></TextBlock>
                 <Button x:Name="BtnPix" Style="{StaticResource Btn}" Content="Copiar código Pix" HorizontalAlignment="Left" Margin="0,14,0,0"/>
               </StackPanel>
             </Grid>
           </Border>
-          <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="2,2,0,0"><Run Text="Obrigado de coração por fazer parte disso! "/><Run Text="&#x2665;" Foreground="#00C8FF"/></TextBlock>
+          <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="2,2,0,0"><Run Text="Obrigado de coração por fazer parte disso! "/><Run Text="&#x2665;" Foreground="#FF2BA8"/></TextBlock>
           <TextBlock Style="{StaticResource Hint}" FontSize="12" Margin="2,8,0,12" Text="Projeto de fã, sem ligação com a Rockstar Games. Fork baseado no VODKA e no Larp."/>
         </StackPanel>
       </ScrollViewer>
 <!-- <<< SO-NO-ZIP -->
       <ScrollViewer x:Name="PageAbout" Grid.Row="1" VerticalScrollBarVisibility="Hidden" Padding="34,0,30,10" Visibility="Collapsed">
         <StackPanel>
-          <TextBlock Text="Sobre e créditos" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
+          <TextBlock Text="Sobre e créditos" FontSize="32" FontWeight="Black" Foreground="{StaticResource Chrome}" Margin="0,0,0,20"/>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,16">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="O QUE É O VICY67"/>
@@ -705,7 +733,7 @@ if (Test-Path $stateFile) {
           <Border Style="{StaticResource Panel}" Padding="18,16,18,16">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="QUEM FEZ"/>
-              <TextBlock Style="{StaticResource Hint}" FontSize="13.5"><Run Text="VICY67 por "/><Run Text="Silveira Software" Foreground="#7FE3FF" FontWeight="Bold"/><Run Text=" · GelattoGames. Baseado no StivenLVDK, build de "/><Run Text="Stiven Melo" Foreground="#7FE3FF" FontWeight="Bold"/><Run Text="."/></TextBlock>
+              <TextBlock Style="{StaticResource Hint}" FontSize="13.5"><Run Text="VICY67 por "/><Run Text="Silveira Software" Foreground="#FF8FD6" FontWeight="Bold"/><Run Text=" · GelattoGames. Baseado no StivenLVDK, build de "/><Run Text="Stiven Melo" Foreground="#FF8FD6" FontWeight="Bold"/><Run Text="."/></TextBlock>
             </StackPanel>
           </Border>
           <Border Style="{StaticResource Panel}" Padding="18,16,18,16">
@@ -713,7 +741,7 @@ if (Test-Path $stateFile) {
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                 <TextBlock Style="{StaticResource Section}" Margin="0,0,0,6" Text="DÚVIDAS E AJUDA"/>
-                <TextBlock Style="{StaticResource Hint}" FontSize="13.5"><Run Text="Precisa de ajuda ou tem alguma dúvida? Abra uma issue no GitHub do VICY67: "/><Run Text="github.com/GelattoGames/VICY67" Foreground="#7FE3FF" FontWeight="Bold"/></TextBlock>
+                <TextBlock Style="{StaticResource Hint}" FontSize="13.5"><Run Text="Precisa de ajuda ou tem alguma dúvida? Abra uma issue no GitHub do VICY67: "/><Run Text="github.com/GelattoGames/VICY67" Foreground="#FF8FD6" FontWeight="Bold"/></TextBlock>
               </StackPanel>
               <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button x:Name="BtnServerAbout" Style="{StaticResource Btn}" Content="Abrir Issues" FontSize="12.5" Margin="0,0,8,0"/>
@@ -724,10 +752,10 @@ if (Test-Path $stateFile) {
           <Border Style="{StaticResource Panel}" Padding="18,16,18,16">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="CRÉDITOS"/>
-              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="StivenLVDK, por Stiven Melo, GPL-3.0 (a base deste launcher e dos núcleos recompilados): "/><Hyperlink NavigateUri="https://github.com/Stiven0101/StivenLVDK" Foreground="#7FE3FF">github.com/Stiven0101/StivenLVDK</Hyperlink></TextBlock>
-              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="Larp (LarpCity), o projeto original e base das features, GPL-3.0: "/><Hyperlink NavigateUri="https://github.com/larpcity/larp" Foreground="#7FE3FF">github.com/larpcity/larp</Hyperlink></TextBlock>
-              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="larp-amd, por iceboerg00, GPL-3.0 (a base do núcleo para AMD): "/><Hyperlink NavigateUri="https://github.com/iceboerg00/larp-amd" Foreground="#7FE3FF">github.com/iceboerg00/larp-amd</Hyperlink></TextBlock>
-              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="VODKA, por skuza, GPL-3.0 (o núcleo para NVIDIA, aqui recompilado com 6x e em português): "/><Hyperlink NavigateUri="https://github.com/skuza-oss/vodka" Foreground="#7FE3FF">github.com/skuza-oss/vodka</Hyperlink></TextBlock>
+              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="StivenLVDK, por Stiven Melo, GPL-3.0 (a base deste launcher e dos núcleos recompilados): "/><Hyperlink NavigateUri="https://github.com/Stiven0101/StivenLVDK" Foreground="#FF8FD6">github.com/Stiven0101/StivenLVDK</Hyperlink></TextBlock>
+              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="Larp (LarpCity), o projeto original e base das features, GPL-3.0: "/><Hyperlink NavigateUri="https://github.com/larpcity/larp" Foreground="#FF8FD6">github.com/larpcity/larp</Hyperlink></TextBlock>
+              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="larp-amd, por iceboerg00, GPL-3.0 (a base do núcleo para AMD): "/><Hyperlink NavigateUri="https://github.com/iceboerg00/larp-amd" Foreground="#FF8FD6">github.com/iceboerg00/larp-amd</Hyperlink></TextBlock>
+              <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8"><Run Text="VODKA, por skuza, GPL-3.0 (o núcleo para NVIDIA, aqui recompilado com 6x e em português): "/><Hyperlink NavigateUri="https://github.com/skuza-oss/vodka" Foreground="#FF8FD6">github.com/skuza-oss/vodka</Hyperlink></TextBlock>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Margin="0,0,0,8" Text="MFG Super Motion (dlssg_sm86), por sdli1995, MIT."/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13" Text="NVIDIA Streamline e DLSS. Intel XeSS Frame Generation."/>
             </StackPanel>
@@ -735,7 +763,7 @@ if (Test-Path $stateFile) {
           <Border Style="{StaticResource Panel}" Padding="18,16,18,16">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Text="VICY67 NO GITHUB"/>
-              <TextBlock Style="{StaticResource Hint}" FontSize="13"><Hyperlink NavigateUri="https://github.com/GelattoGames/VICY67" Foreground="#7FE3FF">github.com/GelattoGames/VICY67</Hyperlink></TextBlock>
+              <TextBlock Style="{StaticResource Hint}" FontSize="13"><Hyperlink NavigateUri="https://github.com/GelattoGames/VICY67" Foreground="#FF8FD6">github.com/GelattoGames/VICY67</Hyperlink></TextBlock>
             </StackPanel>
           </Border>
         </StackPanel>
@@ -743,27 +771,29 @@ if (Test-Path $stateFile) {
     </Grid>
 
     <!-- barra de acao -->
-    <Border Grid.Row="1" Grid.ColumnSpan="2" Background="{StaticResource Elev}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="20,12,20,12">
+    <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#F00E0914" BorderThickness="0,1.5,0,0" Padding="20,12,20,12">
+      <Border.BorderBrush><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#00FF2BA8" Offset="0"/><GradientStop Color="#AAFF2BA8" Offset="0.55"/><GradientStop Color="#FFFF7A2F" Offset="1"/></LinearGradientBrush></Border.BorderBrush>
       <Grid>
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <Ellipse Width="8" Height="8" Fill="#00C8FF" Margin="0,0,10,0" VerticalAlignment="Center"/>
+          <Ellipse Width="8" Height="8" Fill="#FF2BA8" Margin="0,0,10,0" VerticalAlignment="Center"/>
           <TextBlock x:Name="Status" Style="{StaticResource Hint}" Margin="0" Text="Pronto para jogar." VerticalAlignment="Center" MaxWidth="360" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
-        <Button x:Name="BtnPrepare" Grid.Column="1" Style="{StaticResource Btn}" Margin="0,0,10,0"><TextBlock Text="Preparar shaders" FontWeight="SemiBold" Foreground="#7FE3FF"/></Button>
+        <Button x:Name="BtnPrepare" Grid.Column="1" Style="{StaticResource Btn}" Margin="0,0,10,0"><TextBlock Text="Preparar shaders" FontWeight="SemiBold" Foreground="#FF8FD6"/></Button>
         <Button x:Name="BtnRestore" Grid.Column="2" Style="{StaticResource Btn}" Content="Restaurar padrão" Margin="0,0,10,0"/>
         <Button x:Name="BtnFolder" Grid.Column="3" Style="{StaticResource Btn}" Content="Abrir pasta" Margin="0,0,14,0"/>
         <Button x:Name="BtnPlay" Grid.Column="4" Cursor="Hand">
           <Button.Template>
             <ControlTemplate TargetType="Button">
-              <Border x:Name="b" CornerRadius="8" Padding="40,12" Background="#00C8FF">
+              <Border x:Name="b" CornerRadius="10" Padding="44,13" Background="{StaticResource Sunset}">
+                <Border.Effect><DropShadowEffect Color="#FF2BA8" BlurRadius="26" ShadowDepth="0" Opacity="0.75"/></Border.Effect>
                 <StackPanel Orientation="Horizontal">
-                  <TextBlock Text="&#x25B6;" FontSize="14" Foreground="#0B0B0F" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                  <TextBlock Text="JOGAR" FontSize="17" FontWeight="Black" Foreground="#0B0B0F"/>
+                  <TextBlock Text="&#x25B6;" FontSize="14" Foreground="#FFFFFF" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                  <TextBlock Text="JOGAR" FontSize="18" FontWeight="Black" Foreground="#FFFFFF"/>
                 </StackPanel>
               </Border>
               <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#4DD8FF"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource SunsetHot}"/></Trigger>
                 <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -773,20 +803,20 @@ if (Test-Path $stateFile) {
     </Border>
 
     <!-- primeira vez: escolher a pasta do jogo -->
-    <Border x:Name="Welcome" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
-      <Border Background="#15151C" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="14"
+    <Border x:Name="Welcome" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F00A0710" Visibility="Collapsed">
+      <Border Background="#17101F" BorderBrush="{StaticResource Sunset}" BorderThickness="1.5" CornerRadius="16"
               Width="560" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
-          <Image x:Name="WelcomeLogo" Height="160" HorizontalAlignment="Center" Margin="0,-6,0,10" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <Image x:Name="WelcomeLogo" Height="240" HorizontalAlignment="Center" Margin="0,-10,0,8" RenderOptions.BitmapScalingMode="HighQuality"><Image.Effect><DropShadowEffect Color="#FF2BA8" BlurRadius="30" ShadowDepth="0" Opacity="0.5"/></Image.Effect></Image>
           <TextBlock FontSize="34" FontWeight="Black" HorizontalAlignment="Center">
-            <Run Text="Bem-vindo ao " Foreground="#F2F2F5"/><Run Text="VICY" Foreground="#F2F2F5"/><Run Text="67" Foreground="#00C8FF"/>
+            <Run Text="Bem-vindo ao " Foreground="#F7F2FA"/><Run Text="VICY" Foreground="#F7F2FA"/><Run Text="67" Foreground="#FF2BA8"/>
           </TextBlock>
           <TextBlock Style="{StaticResource Hint}" FontSize="14" TextAlignment="Center" Margin="0,14,0,0"
                      Text="Para começar, escolha a pasta raiz do jogo: a pasta que tem o arquivo game_scarlett_master.exe."/>
           <TextBlock Style="{StaticResource Hint}" TextAlignment="Center" Margin="0,8,0,0"
                      Text="Isso só é pedido uma vez. Depois é só escolher como jogar e clicar em JOGAR."/>
           <Button x:Name="BtnWelcome" Style="{StaticResource Btn}" Margin="0,24,0,0" HorizontalAlignment="Center" FontSize="15">
-            <TextBlock Text="Escolher pasta do jogo" FontWeight="SemiBold" Foreground="#7FE3FF"/>
+            <TextBlock Text="Escolher pasta do jogo" FontWeight="SemiBold" Foreground="#FF8FD6"/>
           </Button>
           <TextBlock x:Name="WelcomeStatus" Style="{StaticResource Hint}" TextAlignment="Center" Foreground="#FF6B6B" Margin="0,12,0,0"/>
           <Button x:Name="BtnWelcomeClose" Style="{StaticResource Btn}" Margin="0,18,0,0" HorizontalAlignment="Center" Content="Fechar"/>
@@ -794,13 +824,14 @@ if (Test-Path $stateFile) {
       </Border>
     </Border>
     <!-- VICY67: preparo dos shaders antes de abrir o jogo, como o launcher do VODKA -->
-    <Border x:Name="Prep" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
-      <Border Background="#15151C" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="14" Width="580" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Border x:Name="Prep" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F00A0710" Visibility="Collapsed">
+      <Border Background="#17101F" BorderBrush="{StaticResource Sunset}" BorderThickness="1.5" CornerRadius="16" Width="580" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
-          <TextBlock FontSize="28" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Preparando os " Foreground="#F2F2F5"/><Run Text="shaders" Foreground="#00C8FF"/></TextBlock>
+          <Image x:Name="PrepLogo" Height="120" HorizontalAlignment="Center" Margin="0,-8,0,8" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <TextBlock FontSize="28" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Preparando os " Foreground="#F7F2FA"/><Run Text="shaders" Foreground="#FF2BA8"/></TextBlock>
           <TextBlock x:Name="PrepDesc" Style="{StaticResource Hint}" FontSize="13.5" TextAlignment="Center" Margin="0,12,0,18" TextWrapping="Wrap"
                      Text="Compilando os shaders antes de abrir o jogo, para não engasgar enquanto você joga. Na primeira vez pode levar bastante tempo; depois só confere o cache e abre rápido."/>
-          <ProgressBar x:Name="PrepBar" Height="12" Minimum="0" Maximum="100" Value="0" IsIndeterminate="True" Foreground="#00C8FF" Background="#0D1114" BorderBrush="#152A35"/>
+          <ProgressBar x:Name="PrepBar" Height="12" Minimum="0" Maximum="100" Value="0" IsIndeterminate="True" Foreground="{StaticResource Sunset}" Background="#120A18" BorderBrush="#3A1840"/>
           <Grid Margin="0,10,0,0">
             <TextBlock x:Name="PrepText" Style="{StaticResource Hint}" FontSize="13" Margin="0" Text="Iniciando..."/>
             <TextBlock x:Name="PrepTime" Style="{StaticResource Hint}" FontSize="13" Margin="0" HorizontalAlignment="Right" Text=""/>
@@ -813,12 +844,13 @@ if (Test-Path $stateFile) {
       </Border>
     </Border>
     <!-- VICY67: atualizacao automatica pela Release mais nova do GitHub -->
-    <Border x:Name="Upd" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
-      <Border Background="#15151C" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="14" Width="580" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Border x:Name="Upd" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F00A0710" Visibility="Collapsed">
+      <Border Background="#17101F" BorderBrush="{StaticResource Sunset}" BorderThickness="1.5" CornerRadius="16" Width="580" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
-          <TextBlock FontSize="28" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Atualizando o " Foreground="#F2F2F5"/><Run Text="VICY67" Foreground="#00C8FF"/></TextBlock>
+          <Image x:Name="UpdLogo" Height="120" HorizontalAlignment="Center" Margin="0,-8,0,8" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <TextBlock FontSize="28" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Atualizando o " Foreground="#F7F2FA"/><Run Text="VICY67" Foreground="#FF2BA8"/></TextBlock>
           <TextBlock x:Name="UpdDesc" Style="{StaticResource Hint}" FontSize="13.5" TextAlignment="Center" Margin="0,12,0,18" TextWrapping="Wrap"/>
-          <ProgressBar x:Name="UpdBar" Height="12" Minimum="0" Maximum="100" Value="0" IsIndeterminate="True" Foreground="#00C8FF" Background="#0D1114" BorderBrush="#152A35"/>
+          <ProgressBar x:Name="UpdBar" Height="12" Minimum="0" Maximum="100" Value="0" IsIndeterminate="True" Foreground="{StaticResource Sunset}" Background="#120A18" BorderBrush="#3A1840"/>
           <TextBlock x:Name="UpdText" Style="{StaticResource Hint}" FontSize="13" Margin="0,10,0,0" Text="Conectando ao GitHub..."/>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
             <Button x:Name="BtnUpdLater" Style="{StaticResource Btn}" Content="Agora não"/>
@@ -827,13 +859,13 @@ if (Test-Path $stateFile) {
       </Border>
     </Border>
     <!-- primeira vez: orientacao do arquivo de paginacao (ETAPA 66) -->
-    <Border x:Name="Guide" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
-      <Border Background="#15151C" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="14" Width="640" Padding="32,26" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Border x:Name="Guide" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F00A0710" Visibility="Collapsed">
+      <Border Background="#17101F" BorderBrush="{StaticResource Sunset}" BorderThickness="1.5" CornerRadius="16" Width="640" Padding="32,26" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
-          <TextBlock FontSize="26" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Antes de jogar" Foreground="#F2F2F5"/></TextBlock>
+          <TextBlock FontSize="26" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Antes de jogar" Foreground="#F7F2FA"/></TextBlock>
           <TextBlock Style="{StaticResource Hint}" FontSize="14" TextAlignment="Center" Margin="0,10,0,14" TextWrapping="Wrap" Text="É altamente recomendado deixar o arquivo de paginação do Windows no Disco Local C:, de preferência num SSD NVMe, junto com o jogo. Sem isso o jogo pode congelar e engasgar quando a memória RAM enche."/>
-          <TextBlock x:Name="GuidePagefilePop" Style="{StaticResource Hint}" FontSize="13.5" Foreground="#7FE3FF" TextAlignment="Center" Margin="0,0,0,14" TextWrapping="Wrap"/>
-          <Border Background="#0D1114" BorderBrush="#152A35" BorderThickness="1" CornerRadius="8" Padding="16,12,16,8">
+          <TextBlock x:Name="GuidePagefilePop" Style="{StaticResource Hint}" FontSize="13.5" Foreground="#FF8FD6" TextAlignment="Center" Margin="0,0,0,14" TextWrapping="Wrap"/>
+          <Border Background="#120A18" BorderBrush="#3A1840" BorderThickness="1" CornerRadius="8" Padding="16,12,16,8">
             <StackPanel>
               <TextBlock Style="{StaticResource Section}" Margin="0,0,0,8" Text="COMO TROCAR"/>
               <TextBlock Style="{StaticResource Hint}" FontSize="13.5" Margin="0,0,0,4" Text="1.  Aperte Win + R, digite sysdm.cpl e aperte Enter."/>
@@ -847,7 +879,7 @@ if (Test-Path $stateFile) {
           </Border>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
             <Button x:Name="BtnGuideAll" Style="{StaticResource Btn}" Margin="0,0,10,0" Content="Ver todas as orientações"/>
-            <Button x:Name="BtnGuideOk" Style="{StaticResource Btn}"><TextBlock Text="Entendi" FontWeight="SemiBold" Foreground="#7FE3FF"/></Button>
+            <Button x:Name="BtnGuideOk" Style="{StaticResource Btn}"><TextBlock Text="Entendi" FontWeight="SemiBold" Foreground="#FF8FD6"/></Button>
           </StackPanel>
           <TextBlock Style="{StaticResource Hint}" FontSize="12" TextAlignment="Center" Margin="0,12,0,0" Text="Esta janela só aparece uma vez. As orientações ficam na aba Orientações, no menu ao lado."/>
         </StackPanel>
@@ -886,7 +918,7 @@ function Read-Image([string]$path) {
     $b.BeginInit(); $b.CacheOption = 'OnLoad'; $b.UriSource = [Uri]$path; $b.EndInit(); $b.Freeze(); $b
 }
 $logoImg = Read-Image (Join-Path $bin 'assets\logo.png')
-if ($logoImg) { $win.FindName('LogoImg').Source = $logoImg; $win.FindName('WelcomeLogo').Source = $logoImg }
+if ($logoImg) { foreach ($n in 'LogoImg', 'WelcomeLogo', 'PrepLogo', 'UpdLogo') { $win.FindName($n).Source = $logoImg } }
 # ETAPA 95: contato no Discord, nas abas Sobre e Orientacoes
 foreach ($n in 'BtnDiscord', 'BtnDiscordGuide') {
     $win.FindName($n).Add_Click({
@@ -1218,7 +1250,7 @@ function Update-GraphicsPage {
     if (-not (Test-Path $graphicsFile)) { $list.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = 'Falta o bin\graficos-avancados.txt.'; Foreground = '#FF6B6B' })) | Out-Null; return }
     $values = Read-IniValues $settingsIni
     $cat = $graphicsCategories | Where-Object { $_[0] -eq $script:graphicsTab } | Select-Object -First 1
-    if ($cat -and $cat[2]) { $list.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $cat[2]; FontSize = 12; Foreground = '#7C7C8E'; Margin = '2,0,0,10' })) | Out-Null }
+    if ($cat -and $cat[2]) { $list.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $cat[2]; FontSize = 12; Foreground = '#85779A'; Margin = '2,0,0,10' })) | Out-Null }
     foreach ($row in [IO.File]::ReadAllLines($graphicsFile, [Text.Encoding]::UTF8)) {
         $f = $row -split '\|', 5; if ($f.Count -lt 5) { continue }
         if ((Get-GraphicsCategory $f[1]) -ne $script:graphicsTab) { continue }
@@ -1228,21 +1260,21 @@ function Update-GraphicsPage {
         $cur = $values["$sec|$key"]; if (-not $cur) { $cur = 'default' }
         if ($opts -notcontains $cur) { $opts += $cur }
 
-        $card = New-Object Windows.Controls.Border -Property @{ Background = '#121218'; BorderBrush = '#2A2A36'; BorderThickness = 1; CornerRadius = 8; Padding = '14,10'; Margin = '0,0,0,6' }
+        $card = New-Object Windows.Controls.Border -Property @{ Background = '#120C19'; BorderBrush = '#2C1E3A'; BorderThickness = 1; CornerRadius = 8; Padding = '14,10'; Margin = '0,0,0,6' }
         $g = New-Object Windows.Controls.Grid
         $c0 = New-Object Windows.Controls.ColumnDefinition; $c0.Width = '*'
         $c1 = New-Object Windows.Controls.ColumnDefinition; $c1.Width = 'Auto'
         $g.ColumnDefinitions.Add($c0); $g.ColumnDefinitions.Add($c1)
         $txt = New-Object Windows.Controls.StackPanel -Property @{ Margin = '0,0,14,0' }
         $nameRow = New-Object Windows.Controls.WrapPanel
-        $nameRow.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $label; FontSize = 14; FontWeight = 'SemiBold'; Foreground = '#F2F2F5'; Margin = '0,0,8,0' })) | Out-Null
+        $nameRow.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $label; FontSize = 14; FontWeight = 'SemiBold'; Foreground = '#F7F2FA'; Margin = '0,0,8,0' })) | Out-Null
         if ($sec -eq 'untested') {
-            $tag = New-Object Windows.Controls.Border -Property @{ BorderBrush = '#1D5266'; BorderThickness = 1; CornerRadius = 4; Padding = '5,0'; VerticalAlignment = 'Center'; ToolTip = 'O jogo lê esta opção, mas o efeito dela neste port não foi confirmado.' }
-            $tag.Child = New-Object Windows.Controls.TextBlock -Property @{ Text = 'NÃO TESTADO'; FontSize = 9.5; FontWeight = 'Bold'; Foreground = '#A3A3B5' }
+            $tag = New-Object Windows.Controls.Border -Property @{ BorderBrush = '#6E2266'; BorderThickness = 1; CornerRadius = 4; Padding = '5,0'; VerticalAlignment = 'Center'; ToolTip = 'O jogo lê esta opção, mas o efeito dela neste port não foi confirmado.' }
+            $tag.Child = New-Object Windows.Controls.TextBlock -Property @{ Text = 'NÃO TESTADO'; FontSize = 9.5; FontWeight = 'Bold'; Foreground = '#B3A6C2' }
             $nameRow.Children.Add($tag) | Out-Null
         }
         $txt.Children.Add($nameRow) | Out-Null
-        $txt.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $about; FontSize = 12; Foreground = '#A3A3B5'; TextWrapping = 'Wrap'; Margin = '0,2,0,0' })) | Out-Null
+        $txt.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $about; FontSize = 12; Foreground = '#B3A6C2'; TextWrapping = 'Wrap'; Margin = '0,2,0,0' })) | Out-Null
         $g.Children.Add($txt) | Out-Null
 
         if ($key -eq 'resolution') {
@@ -1255,7 +1287,7 @@ function Update-GraphicsPage {
                 $rb = New-Object Windows.Controls.RadioButton -Property @{ GroupName = 'gres'; Style = $win.FindResource('Pill'); Tag = @($info, $o); Margin = '0,0,8,0'; MinWidth = 96 }
                 $sp = New-Object Windows.Controls.StackPanel
                 $sp.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $name; FontWeight = 'SemiBold'; FontSize = 13; HorizontalAlignment = 'Center' })) | Out-Null
-                $sp.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $sub; FontSize = 11; Foreground = '#A3A3B5'; HorizontalAlignment = 'Center' })) | Out-Null
+                $sp.Children.Add((New-Object Windows.Controls.TextBlock -Property @{ Text = $sub; FontSize = 11; Foreground = '#B3A6C2'; HorizontalAlignment = 'Center' })) | Out-Null
                 $rb.Content = $sp
                 if ($o -eq $cur) { $rb.IsChecked = $true }
                 $rb.Add_Checked({ param($s, $e) Set-GraphicsResolution $s.Tag[0] $s.Tag[1] })
@@ -1274,7 +1306,7 @@ function Update-GraphicsPage {
         $next = New-Object Windows.Controls.Button -Property @{ Content = '›'; Width = 34; FontSize = 16; Style = $win.FindResource('Btn'); Padding = '0' }
         $info = @{ Sec = $sec; Key = $key; Label = $label; Opts = $opts; Index = [array]::IndexOf($opts, $cur); Val = $val }
         $val.Text = Get-ValueName $cur
-        $val.Foreground = $(if ($cur -eq 'default') { '#A3A3B5' } else { '#7FE3FF' })
+        $val.Foreground = $(if ($cur -eq 'default') { '#B3A6C2' } else { '#FF8FD6' })
         $prev.Tag = @($info, -1); $next.Tag = @($info, 1)
         foreach ($b in $prev, $next) { $b.Add_Click({ param($s, $e) Step-GraphicsValue $s.Tag[0] $s.Tag[1] }) }
         $pick.Children.Add($prev) | Out-Null; $pick.Children.Add($val) | Out-Null; $pick.Children.Add($next) | Out-Null
@@ -1302,7 +1334,7 @@ function Step-GraphicsValue($info, [int]$dir) {
     try {
         Set-IniKey $settingsIni $info.Sec $info.Key $v
         $info.Val.Text = Get-ValueName $v
-        $info.Val.Foreground = $(if ($v -eq 'default') { '#A3A3B5' } else { '#7FE3FF' })
+        $info.Val.Foreground = $(if ($v -eq 'default') { '#B3A6C2' } else { '#FF8FD6' })
         $ui.Status.Text = "Salvo: $($info.Label) = $(Get-ValueName $v)"
     } catch { $ui.Status.Text = "Não deu para salvar: $($_.Exception.Message)" }
 }
