@@ -36,10 +36,17 @@ O launcher detecta a placa: NVIDIA abre o VODKA (`bin\vodka.exe`), AMD abre o la
 ## Montar uma Release
 
 ```powershell
-Compress-Archive -Path * -DestinationPath ..\VICY67-v1.1.zip
+Compress-Archive -Path * -DestinationPath ..\VICY67-v1.2.zip
 ```
 
 Rode numa cópia limpa do pacote, sem `cache\`, `logs\`, `game-dir.txt` e `bin\launcher.json`.
+
+Para todo mundo receber a versão nova:
+
+1. Suba `$appVersion` em `bin\launcher.ps1` (ex.: `'1.3'`).
+2. Publique uma Release com a tag `v1.3` e o zip `VICY67-v1.3.zip` em Assets (o nome precisa começar com `VICY67-` e terminar em `.zip`).
+
+A partir da v1.2, o launcher confere a Release mais nova ao abrir. Se ela for mais nova, ele baixa o zip, fecha, copia os arquivos por cima e abre de novo. Os arquivos de cada PC ficam como estão: `options.ini`, `bindings.ini`, `controls.ini`, as configurações do jogo em `data\`, saves, cache de shaders, logs, pasta do jogo e `bin\launcher.json`. Quem está na v1.0 ou na v1.1 precisa baixar a v1.2 uma vez à mão.
 
 ## Créditos e licença
 

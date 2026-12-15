@@ -8,8 +8,9 @@
 # each launch).
 # ETAPA 39 (2026-12-10): o nucleo agora e o VODKA (bin\vodka.exe, github.com/skuza-oss/vodka, GPL-3.0),
 # fork do larp. O larp 1.2.4 foi para antigos\larp-1.2.4. O VODKA nao tem MVFG e vai ate 4x.
-# VICY67: -PrepareOnly so prepara os shaders (o launcher mostra o progresso) e sai; -SkipPrepare abre o jogo sem preparar.
-param([switch]$Intro, [switch]$SeriesS, [switch]$Mvfg, [switch]$Sm86, [switch]$NativeFg, [switch]$Larp, [switch]$PrepareOnly, [switch]$SkipPrepare)
+# VICY67: -PrepareOnly so prepara os shaders (o launcher mostra o progresso) e sai; -SkipPrepare abre o jogo sem preparar;
+# -PrepMode full|fast passa por cima do prepare_shaders do options.ini.
+param([switch]$Intro, [switch]$SeriesS, [switch]$Mvfg, [switch]$Sm86, [switch]$NativeFg, [switch]$Larp, [switch]$PrepareOnly, [switch]$SkipPrepare, [string]$PrepMode)
 $ErrorActionPreference = 'Stop'
 $bin = $PSScriptRoot
 $here = Split-Path -Parent $bin
@@ -38,7 +39,7 @@ if (-not (Test-Path $title)) { throw "no game at ${title}: run configure.cmd aga
 
 # options.ini: `key = value` lines, `;` starts a comment. A key left out keeps the value below.
 $ini = Join-Path $here 'options.ini'
-$opt = @{ frame_rate = '60'; stream_budget = 'default'; fsr_fg_version = 'default'; prepare_shaders = 'on' }   # fsr_fg_version: so no nucleo do Larp
+$opt = @{ frame_rate = '60'; stream_budget = 'default'; fsr_fg_version = 'default'; prepare_shaders = 'full' }   # fsr_fg_version: so no nucleo do Larp
 if (Test-Path $ini) {
     foreach ($line in Get-Content $ini) {
         $t = ($line -replace '[;#].*$', '').Trim()
@@ -119,11 +120,17 @@ $log = Join-Path $logs 'play.log'
 
 # VICY67: prepara os shaders antes de abrir o jogo, como o launcher do VODKA (prepare-shaders --pipelines).
 # Mesmas variaveis do jogo, entao vale o mesmo cache (cache\shaders). Na primeira vez demora; depois so confere o cache.
-# O progresso (linhas "PROGRESS n/total") vai para logs\shaders.log. Para desligar: prepare_shaders = off no options.ini.
-if ($opt['prepare_shaders'] -notin 'on', 'off') { throw "${ini}: prepare_shaders is on or off, not $($opt['prepare_shaders'])" }
-if ($PrepareOnly -or (-not $SkipPrepare -and $opt['prepare_shaders'] -eq 'on')) {
+# O progresso (linhas "PROGRESS n/total") vai para logs\shaders.log.
+# prepare_shaders no options.ini: full (completo: shaders + pipelines, como o padrao do VODKA), fast (rapido: so traduz
+# os shaders) ou off (nao prepara; o jogo compila enquanto voce joga). 'on' das versoes antigas vale como full.
+$prepMode_ = if ($PrepMode) { $PrepMode } else { $opt['prepare_shaders'] }
+if ($prepMode_ -eq 'on') { $prepMode_ = 'full' }
+if ($prepMode_ -notin 'full', 'fast', 'off') { throw "${ini}: prepare_shaders is full, fast or off, not $prepMode_" }
+if ($PrepareOnly -and $prepMode_ -eq 'off') { $prepMode_ = 'full' }
+if ($PrepareOnly -or (-not $SkipPrepare -and $prepMode_ -ne 'off')) {
     $shLog = Join-Path $logs 'shaders.log'
-    $prepArgs = @('prepare-shaders', "`"$gameDir`"", '--pipelines')
+    $prepArgs = @('prepare-shaders', "`"$gameDir`"")
+    if ($prepMode_ -eq 'full') { $prepArgs += '--pipelines' }
     if ($Larp) { $prepArgs += @('--lang', 'pt-BR') }
     Write-Host "shaders: preparando (o progresso fica em $shLog)"
     $pp = Start-Process -FilePath (Join-Path $bin $core) -ArgumentList $prepArgs -NoNewWindow -PassThru `

@@ -8,7 +8,7 @@ $here = Split-Path -Parent $bin
 $settingsIni = Join-Path $here 'data\7952987A\settings.ini'
 $sm86Ini     = Join-Path $bin 'sm86\dlssg_sm86.ini'
 $stateFile   = Join-Path $bin 'launcher.json'
-$appVersion  = '1.1'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
+$appVersion  = '1.2'   # versao deste pacote: suba a cada Release (tag vX.Y no GitHub)
 $releasesUrl = 'https://github.com/GelattoGames/VICY67/releases/latest'
 $discordUrl = 'https://github.com/GelattoGames/VICY67/issues'   # VICY67: ajuda pelas Issues do GitHub (troque pelo convite do Discord da GelattoGames)
 
@@ -256,7 +256,7 @@ if (Test-Path $stateFile) {
                 <Border x:Name="b" Background="#0E1F27" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="8" Padding="12,8">
                   <StackPanel>
                     <TextBlock Text="{TemplateBinding Tag}" Foreground="#7FE3FF" FontWeight="Bold" FontSize="12.5" TextWrapping="Wrap"/>
-                    <TextBlock Text="Clique para baixar no GitHub" Foreground="#A3A3B5" FontSize="11"/>
+                    <TextBlock Text="Clique para atualizar agora" Foreground="#A3A3B5" FontSize="11"/>
                   </StackPanel>
                 </Border>
                 <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#163644"/></Trigger></ControlTemplate.Triggers>
@@ -434,6 +434,19 @@ if (Test-Path $stateFile) {
               </StackPanel>
             </Border>
           </Grid>
+
+          <!-- VICY67: preparo dos shaders, como no VODKA (Completo / Rapido / Desligado) -->
+          <Border Style="{StaticResource Panel}" Padding="18,16,10,14">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="PREPARO DOS SHADERS"/>
+              <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="PrepFull" GroupName="prepmode" Style="{StaticResource Pill}"><StackPanel Orientation="Horizontal"><TextBlock Text="Completo" FontWeight="SemiBold" VerticalAlignment="Center"/><Border Style="{StaticResource Badge}" Margin="8,0,0,0"><TextBlock Text="RECOMENDADO" FontSize="9.5" FontWeight="Bold" Foreground="#0B0B0F"/></Border></StackPanel></RadioButton>
+                <RadioButton x:Name="PrepFast" GroupName="prepmode" Style="{StaticResource Pill}"><TextBlock Text="Rápido" FontWeight="SemiBold"/></RadioButton>
+                <RadioButton x:Name="PrepOff" GroupName="prepmode" Style="{StaticResource Pill}"><TextBlock Text="Desligado" FontWeight="SemiBold"/></RadioButton>
+              </StackPanel>
+              <TextBlock x:Name="PrepHint" Style="{StaticResource Hint}" Margin="0,10,8,0" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
 
           <!-- pasta do jogo -->
           <Border Style="{StaticResource Panel}" Padding="18,14,14,14">
@@ -732,14 +745,15 @@ if (Test-Path $stateFile) {
     <!-- barra de acao -->
     <Border Grid.Row="1" Grid.ColumnSpan="2" Background="{StaticResource Elev}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="20,12,20,12">
       <Grid>
-        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <Ellipse Width="8" Height="8" Fill="#00C8FF" Margin="0,0,10,0" VerticalAlignment="Center"/>
-          <TextBlock x:Name="Status" Style="{StaticResource Hint}" Margin="0" Text="Pronto para jogar." VerticalAlignment="Center" MaxWidth="460"/>
+          <TextBlock x:Name="Status" Style="{StaticResource Hint}" Margin="0" Text="Pronto para jogar." VerticalAlignment="Center" MaxWidth="360" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
-        <Button x:Name="BtnRestore" Grid.Column="1" Style="{StaticResource Btn}" Content="Restaurar padrão" Margin="0,0,10,0"/>
-        <Button x:Name="BtnFolder" Grid.Column="2" Style="{StaticResource Btn}" Content="Abrir pasta" Margin="0,0,14,0"/>
-        <Button x:Name="BtnPlay" Grid.Column="3" Cursor="Hand">
+        <Button x:Name="BtnPrepare" Grid.Column="1" Style="{StaticResource Btn}" Margin="0,0,10,0"><TextBlock Text="Preparar shaders" FontWeight="SemiBold" Foreground="#7FE3FF"/></Button>
+        <Button x:Name="BtnRestore" Grid.Column="2" Style="{StaticResource Btn}" Content="Restaurar padrão" Margin="0,0,10,0"/>
+        <Button x:Name="BtnFolder" Grid.Column="3" Style="{StaticResource Btn}" Content="Abrir pasta" Margin="0,0,14,0"/>
+        <Button x:Name="BtnPlay" Grid.Column="4" Cursor="Hand">
           <Button.Template>
             <ControlTemplate TargetType="Button">
               <Border x:Name="b" CornerRadius="8" Padding="40,12" Background="#00C8FF">
@@ -784,7 +798,7 @@ if (Test-Path $stateFile) {
       <Border Background="#15151C" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="14" Width="580" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
         <StackPanel>
           <TextBlock FontSize="28" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Preparando os " Foreground="#F2F2F5"/><Run Text="shaders" Foreground="#00C8FF"/></TextBlock>
-          <TextBlock Style="{StaticResource Hint}" FontSize="13.5" TextAlignment="Center" Margin="0,12,0,18" TextWrapping="Wrap"
+          <TextBlock x:Name="PrepDesc" Style="{StaticResource Hint}" FontSize="13.5" TextAlignment="Center" Margin="0,12,0,18" TextWrapping="Wrap"
                      Text="Compilando os shaders antes de abrir o jogo, para não engasgar enquanto você joga. Na primeira vez pode levar bastante tempo; depois só confere o cache e abre rápido."/>
           <ProgressBar x:Name="PrepBar" Height="12" Minimum="0" Maximum="100" Value="0" IsIndeterminate="True" Foreground="#00C8FF" Background="#0D1114" BorderBrush="#152A35"/>
           <Grid Margin="0,10,0,0">
@@ -794,6 +808,20 @@ if (Test-Path $stateFile) {
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
             <Button x:Name="BtnPrepSkip" Style="{StaticResource Btn}" Content="Pular e jogar agora" Margin="0,0,10,0"/>
             <Button x:Name="BtnPrepCancel" Style="{StaticResource Btn}" Content="Cancelar"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
+    <!-- VICY67: atualizacao automatica pela Release mais nova do GitHub -->
+    <Border x:Name="Upd" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="#F20B0B0F" Visibility="Collapsed">
+      <Border Background="#15151C" BorderBrush="#00C8FF" BorderThickness="1" CornerRadius="14" Width="580" Padding="34,30" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+          <TextBlock FontSize="28" FontWeight="Black" HorizontalAlignment="Center"><Run Text="Atualizando o " Foreground="#F2F2F5"/><Run Text="VICY67" Foreground="#00C8FF"/></TextBlock>
+          <TextBlock x:Name="UpdDesc" Style="{StaticResource Hint}" FontSize="13.5" TextAlignment="Center" Margin="0,12,0,18" TextWrapping="Wrap"/>
+          <ProgressBar x:Name="UpdBar" Height="12" Minimum="0" Maximum="100" Value="0" IsIndeterminate="True" Foreground="#00C8FF" Background="#0D1114" BorderBrush="#152A35"/>
+          <TextBlock x:Name="UpdText" Style="{StaticResource Hint}" FontSize="13" Margin="0,10,0,0" Text="Conectando ao GitHub..."/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
+            <Button x:Name="BtnUpdLater" Style="{StaticResource Btn}" Content="Agora não"/>
           </StackPanel>
         </StackPanel>
       </Border>
@@ -833,7 +861,8 @@ if (Test-Path $stateFile) {
 $win = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
 $ui = @{}
 'ModeDlss','ModeNative','NativeHint','ModeMvfg','ModeXess','ModeFsr','PresetBox','PresetC','PresetA','MultPanel','MultHint','ConS','ConX','FgOn','FgOff','GenBox',
-'Prep','PrepBar','PrepText','PrepTime','BtnPrepSkip','BtnPrepCancel','BtnRestore','BtnFolder','BtnPlay','Status','UpdateBox','GameDirText','BtnGameDir','Welcome','BtnWelcome','WelcomeStatus' |
+'Prep','PrepBar','PrepText','PrepTime','BtnPrepSkip','BtnPrepCancel','PrepDesc','PrepFull','PrepFast','PrepOff','PrepHint','BtnPrepare',
+'Upd','UpdDesc','UpdBar','UpdText','BtnUpdLater','BtnRestore','BtnFolder','BtnPlay','Status','UpdateBox','GameDirText','BtnGameDir','Welcome','BtnWelcome','WelcomeStatus' |
     ForEach-Object { $ui[$_] = $win.FindName($_) }
 # ETAPA 40: janela sem a moldura do Windows (como o launcher do VODKA): arrastar, minimizar, fechar e as paginas.
 $win.FindName('TitleBar').Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
@@ -1338,18 +1367,36 @@ public static class Vicy67Hags {
 
 # --- VICY67: prepara os shaders antes de abrir o jogo, como o launcher do VODKA ---
 # Roda o launch.ps1 -PrepareOnly escondido (mesmas variaveis do jogo, mesmo cache) e le o progresso de logs\shaders.log.
-# Terminou: abre o jogo com -SkipPrepare. prepare_shaders = off no options.ini abre direto.
+# Terminou: abre o jogo com -SkipPrepare. O modo (Completo/Rapido/Desligado) fica em prepare_shaders no options.ini.
+# O botao "Preparar shaders" do rodape so prepara (como o Prepare Shaders do VODKA) e volta para o launcher.
 $prepLog = Join-Path $here 'logs\shaders.log'
-$script:prep = $null; $script:gameArgs = $null; $script:launching = $false; $script:prepClock = $null
+$optionsIni = Join-Path $here 'options.ini'
+$script:prep = $null; $script:gameArgs = $null; $script:launching = $false; $script:prepClock = $null; $script:prepOnly = $false
 $prepTimer = New-Object Windows.Threading.DispatcherTimer
 $prepTimer.Interval = [TimeSpan]::FromMilliseconds(500)
 
-function Test-PrepareOn {
-    $f = Join-Path $here 'options.ini'
-    if (-not (Test-Path $f)) { return $true }
-    $l = Get-Content $f | Where-Object { $_ -match '^\s*prepare_shaders\s*=\s*(\w+)' } | Select-Object -Last 1
-    -not ($l -and $l -match '=\s*off\b')
+function Get-PrepMode {
+    if (-not (Test-Path $optionsIni)) { return 'full' }
+    $l = Get-Content $optionsIni | Where-Object { $_ -match '^\s*prepare_shaders\s*=' } | Select-Object -Last 1
+    if ($l -match '=\s*(off|fast)\b') { $Matches[1] } else { 'full' }   # 'on' das versoes antigas = full
 }
+$prepHints = @{
+    full = 'Compila os shaders e as pipelines antes de abrir o jogo, como o padrão do VODKA. Na primeira vez demora bastante; depois confere o cache e abre rápido, quase sem engasgos.'
+    fast = 'Só traduz os shaders: prepara bem mais rápido, mas o jogo ainda monta as pipelines enquanto você joga (alguns engasgos no começo).'
+    off  = 'Abre o jogo direto, sem preparar. Os shaders são compilados enquanto você joga, com mais engasgos. O botão Preparar shaders continua funcionando.'
+}
+function Set-PrepMode([string]$m) {
+    $ui.PrepHint.Text = $prepHints[$m]
+    try {
+        if ((Test-Path $optionsIni) -and (Select-String -LiteralPath $optionsIni -Pattern '^prepare_shaders\s*=' -Quiet)) { Set-IniValue $optionsIni 'prepare_shaders' $m ' = ' }
+        else { Add-Content -LiteralPath $optionsIni "`r`nprepare_shaders = $m" }
+    } catch { $ui.Status.Text = "Erro ao salvar o modo dos shaders: $($_.Exception.Message)" }
+}
+switch (Get-PrepMode) { 'off' { $ui.PrepOff.IsChecked = $true } 'fast' { $ui.PrepFast.IsChecked = $true } default { $ui.PrepFull.IsChecked = $true } }
+$ui.PrepHint.Text = $prepHints[(Get-PrepMode)]
+$ui.PrepFull.Add_Checked({ Set-PrepMode 'full' })
+$ui.PrepFast.Add_Checked({ Set-PrepMode 'fast' })
+$ui.PrepOff.Add_Checked({ Set-PrepMode 'off' })
 function Stop-PrepProcess {
     $prepTimer.Stop()
     if ($script:prep -and -not $script:prep.HasExited) {
@@ -1374,16 +1421,32 @@ function Read-PrepProgress {
     if ($text -match 'scanning for shaders') { return @(0, 0) }
     $null
 }
-function Start-Prep($argList) {
-    $script:gameArgs = $argList
-    if (-not (Test-PrepareOn)) { Start-GameNow; return }
+function Start-Prep($argList, [switch]$Only) {
+    $script:gameArgs = $argList; $script:prepOnly = [bool]$Only
+    $mode = Get-PrepMode
+    if (-not $Only -and $mode -eq 'off') { Start-GameNow; return }
+    if ($mode -eq 'off') { $mode = 'full' }   # o botao Preparar shaders prepara mesmo com o modo Desligado
     New-Item -ItemType Directory -Force (Split-Path $prepLog) | Out-Null
     Remove-Item -LiteralPath $prepLog -ErrorAction SilentlyContinue
     $ui.PrepBar.IsIndeterminate = $true; $ui.PrepText.Text = 'Iniciando...'; $ui.PrepTime.Text = ''
-    $ui.Prep.Visibility = 'Visible'; $ui.BtnPlay.IsEnabled = $false
+    $how = if ($mode -eq 'fast') { 'Modo rápido: só traduz os shaders.' } else { 'Modo completo: shaders e pipelines.' }
+    if ($Only) {
+        $ui.PrepDesc.Text = "$how Pode jogar depois: o que ficar pronto já vale. Na primeira vez pode levar bastante tempo; depois só confere o cache."
+        $ui.BtnPrepSkip.Visibility = 'Collapsed'; $ui.BtnPrepCancel.Content = 'Parar'
+    } else {
+        $ui.PrepDesc.Text = "$how Compilando antes de abrir o jogo, para não engasgar enquanto você joga. Na primeira vez pode levar bastante tempo; depois só confere o cache e abre rápido."
+        $ui.BtnPrepSkip.Visibility = 'Visible'; $ui.BtnPrepCancel.Content = 'Cancelar'
+    }
+    $ui.Prep.Visibility = 'Visible'; $ui.BtnPlay.IsEnabled = $false; $ui.BtnPrepare.IsEnabled = $false
     $script:prepClock = [Diagnostics.Stopwatch]::StartNew()
-    $script:prep = Start-Process powershell -ArgumentList ($argList + '-PrepareOnly') -WorkingDirectory $here -WindowStyle Hidden -PassThru
+    $script:prep = Start-Process powershell -ArgumentList ($argList + '-PrepareOnly' + '-PrepMode' + $mode) -WorkingDirectory $here -WindowStyle Hidden -PassThru
+    $null = $script:prep.Handle   # guarda o handle para ler o ExitCode no fim
     $prepTimer.Start()
+}
+function Close-Prep([string]$msg) {
+    Stop-PrepProcess
+    $ui.Prep.Visibility = 'Collapsed'; $ui.BtnPlay.IsEnabled = $true; $ui.BtnPrepare.IsEnabled = $true
+    $ui.Status.Text = $msg
 }
 $prepTimer.Add_Tick({
     $e = $script:prepClock.Elapsed
@@ -1396,29 +1459,60 @@ $prepTimer.Add_Tick({
         $ui.PrepText.Text = ('{0:N0} de {1:N0} shaders ({2:N0}%)' -f $pr[0], $pr[1], [math]::Floor($pct))
     } elseif ($pr) { $ui.PrepText.Text = 'Procurando os shaders do jogo...' }
     if ($script:prep -and $script:prep.HasExited) {
+        if ($script:prepOnly) {
+            $code = $script:prep.ExitCode
+            $t = $ui.PrepTime.Text
+            if ($code -eq 0) { Close-Prep "Shaders prontos ($t). Pode jogar." }
+            else { Close-Prep "O preparo parou com erro $code ($t). Veja logs\shaders.log.err; o jogo compila o que faltar." }
+            return
+        }
         $ui.PrepBar.IsIndeterminate = $false; $ui.PrepBar.Value = 100; $ui.PrepText.Text = 'Pronto. Abrindo o jogo...'
         Start-GameNow
     }
 })
 $ui.BtnPrepSkip.Add_Click({ Start-GameNow })
-$ui.BtnPrepCancel.Add_Click({
-    Stop-PrepProcess
-    $ui.Prep.Visibility = 'Collapsed'; $ui.BtnPlay.IsEnabled = $true
-    $ui.Status.Text = 'Preparo dos shaders cancelado. O que já foi feito fica no cache.'
-})
+$ui.BtnPrepCancel.Add_Click({ Close-Prep 'Preparo dos shaders parado. O que já foi feito fica no cache.' })
 $win.Add_Closing({ if (-not $script:launching) { Stop-PrepProcess } })
+
+function Test-Core {
+    $core = if ($gpu.Amd) { 'larp-amd\larp.exe' } else { 'vodka.exe' }   # ETAPA 80
+    if (Test-Path (Join-Path $bin $core)) { return $true }
+    # ETAPA 26: codigo-fonte do GitHub no lugar do pacote da Release
+    $msg = "Falta o bin\$core`: esta pasta é o código-fonte do VICY67, não o pacote para jogar.`n`nBaixe o VICY67-vX.Y.zip em Assets, na página de Releases, e use a pasta dele.`n`nAbrir a página de download agora?"
+    if ([Windows.MessageBox]::Show($msg, 'VICY67', 'YesNo', 'Warning') -eq 'Yes') { Start-Process $releasesUrl }
+    $false
+}
+# grava as escolhas da tela (gerador, multiplicador, estilo, console) e monta os argumentos do launch.ps1;
+# o JOGAR e o Preparar shaders usam os mesmos, entao o preparo vale para o jogo
+function Save-LaunchChoices {
+    $mode = Get-Mode; $mult = Get-Mult; $fgOn = -not $ui.FgOff.IsChecked
+    $preset = if ($ui.PresetA.IsChecked) { 'A' } else { 'C' }
+    $console = if ($ui.ConX.IsChecked) { 'X' } else { 'S' }
+    $generator = if ($mode -eq 'native') { 'dlss' } else { $mode }
+    Set-IniValue $settingsIni 'frame_generator' $generator ' = '
+    Set-IniValue $settingsIni 'frame_generation' $(if ($fgOn) { $mult } else { 'off' }) ' = '
+    if ($mode -eq 'dlss') { Set-IniValue $sm86Ini 'Preset' $preset '=' }
+    $state.console = $console; $state.mode = $mode; $state.mult = $mult; $state.preset = $preset; $state.fg = $(if ($fgOn) { 'on' } else { 'off' })   # ETAPA 66: guarda junto o guide_seen
+    $state | ConvertTo-Json | Set-Content $stateFile -Encoding utf8
+    $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$(Join-Path $bin 'launch.ps1')`"")
+    if ($console -eq 'S') { $a += '-SeriesS' }
+    $a += switch ($mode) { 'dlss' { '-Sm86' } 'native' { '-NativeFg' } default { '-Mvfg' } }
+    if ($gpu.Amd) { $a += '-Larp' }
+    , $a
+}
+$ui.BtnPrepare.Add_Click({
+    try {
+        if (Test-GameOpen) { $ui.Status.Text = 'Feche o jogo antes de preparar os shaders.'; return }
+        if (-not (Test-Core)) { return }
+        if (-not (Get-GameDir)) { Show-GameDir; return }
+        Start-Prep (Save-LaunchChoices) -Only
+    } catch { $ui.Status.Text = "Erro: $($_.Exception.Message)" }
+})
 
 $ui.BtnPlay.Add_Click({
     try {
         if (Test-GameOpen) { $ui.Status.Text = 'O jogo já está aberto.'; return }
-        $core = if ($gpu.Amd) { 'larp-amd\larp.exe' } else { 'vodka.exe' }   # ETAPA 80
-        if (-not (Test-Path (Join-Path $bin $core))) {
-            # ETAPA 26: codigo-fonte do GitHub no lugar do pacote da Release
-            $url = 'https://github.com/GelattoGames/VICY67/releases/latest'
-            $msg = "Falta o bin\$core`: esta pasta é o código-fonte do VICY67, não o pacote para jogar.`n`nBaixe o VICY67-vX.Y.zip em Assets, na página de Releases, e use a pasta dele.`n`nAbrir a página de download agora?"
-            if ([Windows.MessageBox]::Show($msg, 'VICY67', 'YesNo', 'Warning') -eq 'Yes') { Start-Process $url }
-            return
-        }
+        if (-not (Test-Core)) { return }
         if (-not (Get-GameDir)) { Show-GameDir; return }
         if ($gpuUnsupported) {
             $msg = "Sua placa ($($gpu.Name)) não é suportada: o VICY67 é para NVIDIA RTX e, em teste, AMD, e o jogo deve fechar sozinho.`n`nTentar abrir assim mesmo?"
@@ -1440,21 +1534,7 @@ $ui.BtnPlay.Add_Click({
                 if ([Windows.MessageBox]::Show($msg, 'VICY67', 'YesNo', 'Warning') -ne 'Yes') { return }
             }
         }
-        $preset = if ($ui.PresetA.IsChecked) { 'A' } else { 'C' }
-        $console = if ($ui.ConX.IsChecked) { 'X' } else { 'S' }
-
-        $generator = if ($mode -eq 'native') { 'dlss' } else { $mode }
-        Set-IniValue $settingsIni 'frame_generator' $generator ' = '
-        Set-IniValue $settingsIni 'frame_generation' $(if ($fgOn) { $mult } else { 'off' }) ' = '
-        if ($mode -eq 'dlss') { Set-IniValue $sm86Ini 'Preset' $preset '=' }
-        $state.console = $console; $state.mode = $mode; $state.mult = $mult; $state.preset = $preset; $state.fg = $(if ($fgOn) { 'on' } else { 'off' })   # ETAPA 66: guarda junto o guide_seen
-        $state | ConvertTo-Json | Set-Content $stateFile -Encoding utf8
-
-        $args_ = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$(Join-Path $bin 'launch.ps1')`"")
-        if ($console -eq 'S') { $args_ += '-SeriesS' }
-        $args_ += switch ($mode) { 'dlss' { '-Sm86' } 'native' { '-NativeFg' } default { '-Mvfg' } }
-        if ($gpu.Amd) { $args_ += '-Larp' }
-        Start-Prep $args_
+        Start-Prep (Save-LaunchChoices)
     } catch { $ui.Status.Text = "Erro: $($_.Exception.Message)" }
 })
 
@@ -1572,34 +1652,167 @@ $win.FindName('BtnSaveOpen').Add_Click({
 $win.FindName('BtnSaveImport').Add_Click({ Import-Save })
 Show-Saves
 
-# --- versao e aviso de versao nova (ETAPA 28) ---
+# --- versao, aviso de versao nova (ETAPA 28) e atualizacao automatica ---
+# VICY67: quando sai uma Release nova no GitHub, o launcher baixa o VICY67-vX.Y.zip dela, extrai em cache\update
+# e, depois de fechar, um script copia os arquivos novos por cima e reabre o launcher. Ficam os arquivos de cada PC:
+# options.ini, bindings.ini, controls.ini, configuracoes do jogo (data\*\settings.ini e menu_style.ini), saves,
+# cache de shaders, logs, pasta do jogo e as escolhas do launcher.
 $win.FindName('VerRun').Text = " v$appVersion"
-function Test-Newer([string]$tag) { try { [version]($tag.Trim().TrimStart('v', 'V')) -gt [version]$appVersion } catch { $false } }
+$curVersion = if ($env:VICY67_TEST_VERSION) { $env:VICY67_TEST_VERSION } else { $appVersion }   # so para teste
+$updApi = if ($env:VICY67_UPDATE_API) { $env:VICY67_UPDATE_API } else { 'https://api.github.com/repos/GelattoGames/VICY67/releases/latest' }
+function Test-Newer([string]$tag) { try { [version]($tag.Trim().TrimStart('v', 'V')) -gt [version]$curVersion } catch { $false } }
+$updDir = Join-Path $here 'cache\update'
+$updState = [hashtable]::Synchronized(@{})
+$script:updInfo = $null
 function Show-Update([string]$tag) {
     $ui.UpdateBox.Tag = "Nova versão $tag disponível!"
 
     $ui.UpdateBox.Visibility = 'Visible'
 }
-$ui.UpdateBox.Add_Click({ Start-Process $releasesUrl })
+$applyScript = @'
+# VICY67: aplica a atualizacao baixada pelo launcher. Espera o launcher fechar, copia os arquivos novos
+# por cima (sem tocar nos arquivos de cada PC) e abre o launcher de novo.
+param([string]$Src, [string]$Dest, [int]$WaitPid, [string]$Log)
+$ErrorActionPreference = 'Stop'
+New-Item -ItemType Directory -Force (Split-Path $Log) | Out-Null
+function Write-Log([string]$t) { Add-Content -LiteralPath $Log "$(Get-Date -Format s) $t" }
+try { Wait-Process -Id $WaitPid -Timeout 60 -ErrorAction SilentlyContinue } catch {}
+Start-Sleep -Milliseconds 800
+$keep = 'options.ini', 'bindings.ini', 'controls.ini', 'game-dir.txt', 'bin\launcher.json', 'bin\sm86\dlssg_sm86.ini'
+$fail = @(); $n = 0
+foreach ($f in Get-ChildItem -LiteralPath $Src -Recurse -File) {
+    $rel = $f.FullName.Substring($Src.TrimEnd('\').Length + 1)
+    $dst = Join-Path $Dest $rel
+    if ((Test-Path -LiteralPath $dst) -and ($keep -contains $rel -or $rel -match '^data\\[^\\]+\\(settings|menu_style)\.ini$')) { continue }
+    $ok = $false
+    for ($t = 0; $t -lt 15 -and -not $ok; $t++) {
+        try {
+            New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
+            Copy-Item -LiteralPath $f.FullName -Destination $dst -Force; $ok = $true; $n++
+        } catch { Start-Sleep -Seconds 1 }
+    }
+    if (-not $ok) { $fail += $rel }
+}
+Write-Log "atualizacao aplicada: $n arquivos copiados de $Src; falharam: $($fail -join ', ')"
+if ($fail) {
+    Add-Type -AssemblyName PresentationFramework
+    [Windows.MessageBox]::Show("Alguns arquivos não foram atualizados (estavam em uso):`n`n$($fail -join "`n")`n`nFeche o jogo e abra o VICY67 de novo para tentar outra vez.", 'VICY67') | Out-Null
+} else {
+    Remove-Item -LiteralPath (Split-Path $Src -Parent) -Recurse -Force -ErrorAction SilentlyContinue
+}
+$exe = Join-Path $Dest 'VICY67 Launcher.exe'
+if (Test-Path -LiteralPath $exe) { Start-Process -FilePath $exe -WorkingDirectory $Dest }
+else { Start-Process powershell -ArgumentList '-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', "`"$(Join-Path $Dest 'bin\launcher.ps1')`"" -WorkingDirectory $Dest -WindowStyle Hidden }
+'@
+function Start-SelfUpdate {
+    $i = $script:updInfo
+    if (-not $i -or -not $i.url) { Start-Process $releasesUrl; return }   # Release sem o zip: abre a pagina
+    if (Test-GameOpen) { $ui.Status.Text = "Feche o jogo para atualizar o VICY67 para a $($i.tag)."; return }
+    if ($script:prep) { return }
+    $ui.UpdDesc.Text = "Baixando a versão $($i.tag) do GitHub ($([math]::Round($i.size / 1MB)) MB). Suas configurações, saves e o cache de shaders ficam como estão. O launcher abre de novo sozinho."
+    $ui.UpdBar.IsIndeterminate = $true; $ui.UpdText.Text = 'Conectando ao GitHub...'; $ui.BtnUpdLater.IsEnabled = $true
+    $ui.Upd.Visibility = 'Visible'
+    $updState.Clear(); $updState.done = 0L; $updState.total = [long]$i.size; $updState.phase = 'download'; $updState.cancel = $false
+    $script:updWorker = [powershell]::Create().AddScript({
+        param($url, $dir, $st)
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
+            New-Item -ItemType Directory -Force $dir | Out-Null
+            $zip = Join-Path $dir 'update.zip'
+            $req = [Net.HttpWebRequest]::Create($url); $req.UserAgent = 'VICY67-Launcher'; $req.Timeout = 30000; $req.ReadWriteTimeout = 60000
+            $resp = $req.GetResponse(); $in = $resp.GetResponseStream(); $out = [IO.File]::Create($zip)
+            try {
+                $buf = New-Object byte[] 1048576
+                while (($n = $in.Read($buf, 0, $buf.Length)) -gt 0) {
+                    if ($st.cancel) { throw 'cancelado' }
+                    $out.Write($buf, 0, $n); $st.done += $n
+                }
+            } finally { $out.Close(); $in.Close(); $resp.Close() }
+            if ($st.total -gt 0 -and (Get-Item -LiteralPath $zip).Length -ne $st.total) { throw 'o download veio incompleto' }
+            if ($st.cancel) { throw 'cancelado' }
+            $st.phase = 'extract'
+            $x = Join-Path $dir 'novo'
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            [IO.Compression.ZipFile]::ExtractToDirectory($zip, $x)
+            Remove-Item -LiteralPath $zip -Force
+            if (-not (Test-Path (Join-Path $x 'bin\launcher.ps1'))) {
+                $sub = Get-ChildItem -LiteralPath $x -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'bin\launcher.ps1') } | Select-Object -First 1
+                if (-not $sub) { throw 'o zip da Release não tem o bin\launcher.ps1' }
+                $x = $sub.FullName
+            }
+            $st.src = $x; $st.phase = 'ready'
+        } catch { $st.error = "$($_.Exception.Message)"; $st.phase = 'error' }
+    }).AddArgument($i.url).AddArgument($updDir).AddArgument($updState)
+    $null = $script:updWorker.BeginInvoke()
+    $updTick.Start()
+}
+$updTick = New-Object Windows.Threading.DispatcherTimer
+$updTick.Interval = [TimeSpan]::FromMilliseconds(400)
+$updTick.Add_Tick({
+    switch ($updState.phase) {
+        'download' {
+            if ($updState.total -gt 0 -and $updState.done -gt 0) {
+                $ui.UpdBar.IsIndeterminate = $false
+                $pct = [math]::Min(100, 100.0 * $updState.done / $updState.total)
+                $ui.UpdBar.Value = $pct
+                $ui.UpdText.Text = ('{0:N0} de {1:N0} MB ({2:N0}%)' -f ($updState.done / 1MB), ($updState.total / 1MB), [math]::Floor($pct))
+            }
+        }
+        'extract' { $ui.UpdBar.IsIndeterminate = $true; $ui.UpdText.Text = 'Extraindo os arquivos...'; $ui.BtnUpdLater.IsEnabled = $false }
+        'ready' {
+            $updTick.Stop()
+            if ($updState.cancel) { return }
+            $ui.UpdText.Text = 'Instalando e reabrindo o launcher...'
+            $ap = Join-Path $updDir 'aplicar.ps1'
+            Set-Content -LiteralPath $ap $applyScript -Encoding UTF8
+            $script:launching = $true
+            Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', "`"$ap`"",
+                '-Src', "`"$($updState.src)`"", '-Dest', "`"$here`"", '-WaitPid', $PID, '-Log', "`"$(Join-Path $here 'logs\update.log')`""
+            $win.Close()
+        }
+        'error' {
+            $updTick.Stop()
+            $ui.Upd.Visibility = 'Collapsed'
+            if (-not $updState.cancel) { $ui.Status.Text = "Não deu para atualizar: $($updState.error). Clique no aviso para tentar de novo." }
+        }
+    }
+})
+$ui.BtnUpdLater.Add_Click({
+    $updState.cancel = $true
+    $ui.Upd.Visibility = 'Collapsed'
+    $ui.Status.Text = 'Atualização adiada. Clique no aviso de versão nova para atualizar.'
+})
+$ui.UpdateBox.Add_Click({ Start-SelfUpdate })
 if ($env:VICY67_LAUNCHER_FAKE_LATEST) {
     # so para teste: finge que esta e a ultima versao no GitHub
     if (Test-Newer $env:VICY67_LAUNCHER_FAKE_LATEST) { Show-Update $env:VICY67_LAUNCHER_FAKE_LATEST }
 } elseif (-not $env:VICY67_LAUNCHER_SNAPSHOT) {
     # pergunta ao GitHub a ultima Release sem travar a janela; sem internet, nao mostra nada
     $updPs = [powershell]::Create().AddScript({
+        param($api)
         try {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-            (Invoke-RestMethod 'https://api.github.com/repos/GelattoGames/VICY67/releases/latest' `
-                -Headers @{ 'User-Agent' = 'VICY67-Launcher' } -TimeoutSec 8).tag_name
+            $r = Invoke-RestMethod $api -Headers @{ 'User-Agent' = 'VICY67-Launcher' } -TimeoutSec 8
+            $a = @($r.assets | Where-Object { $_.name -match '^VICY67-.*\.zip$' }) | Select-Object -First 1
+            @{ tag = "$($r.tag_name)"; url = $(if ($a) { "$($a.browser_download_url)" }); size = $(if ($a) { [long]$a.size } else { 0L }) }
         } catch { $null }
-    })
+    }).AddArgument($updApi)
     $updAsync = $updPs.BeginInvoke()
     $updTimer = New-Object Windows.Threading.DispatcherTimer
     $updTimer.Interval = [TimeSpan]::FromMilliseconds(400)
     $updTimer.Add_Tick({
         if (-not $updAsync.IsCompleted) { return }
         $updTimer.Stop()
-        try { $tag = @($updPs.EndInvoke($updAsync))[0]; if ($tag -and (Test-Newer "$tag")) { Show-Update "$tag" } } catch {}
+        try {
+            $info = @($updPs.EndInvoke($updAsync))[0]
+            if ($info -and $info.tag -and (Test-Newer $info.tag)) {
+                $script:updInfo = $info
+                Show-Update $info.tag
+                # atualiza sozinho ao abrir, se o jogo e o preparo dos shaders nao estiverem rodando
+                if ($info.url -and -not (Test-GameOpen) -and -not $script:prep -and $env:VICY67_NO_AUTOUPDATE -ne '1') { Start-SelfUpdate }
+            }
+        } catch {}
         $updPs.Dispose()
     })
     $updTimer.Start()
@@ -1608,6 +1821,8 @@ if ($env:VICY67_LAUNCHER_FAKE_LATEST) {
 
 if ($env:VICY67_LAUNCHER_PAGE -eq 'graphics') { $win.FindName('NavGraphics').IsChecked = $true }   # so para conferir o visual
 if ($env:VICY67_LAUNCHER_PAGE -eq 'prep') { $ui.Prep.Visibility = 'Visible'; $ui.PrepBar.IsIndeterminate = $false; $ui.PrepBar.Value = 38; $ui.PrepText.Text = '9.920 de 25.985 shaders (38%)'; $ui.PrepTime.Text = '13:30' }   # so para conferir o visual
+if ($env:VICY67_LAUNCHER_PAGE -eq 'update') { Show-Update 'v1.2'; $ui.Upd.Visibility = 'Visible'; $ui.UpdDesc.Text = 'Baixando a versão v1.2 do GitHub (171 MB). Suas configurações, saves e o cache de shaders ficam como estão. O launcher abre de novo sozinho.'; $ui.UpdBar.IsIndeterminate = $false; $ui.UpdBar.Value = 46; $ui.UpdText.Text = '79 de 171 MB (46%)' }   # so para conferir o visual
+if ($env:VICY67_LAUNCHER_PAGE -eq 'scroll') { $win.FindName('PagePlay').ScrollToEnd() }   # so para conferir o visual
 if ($env:VICY67_LAUNCHER_SNAPSHOT) {
     # so para conferir o visual: desenha a janela num PNG e sai, sem abrir nada
     $win.Show(); $win.UpdateLayout()
